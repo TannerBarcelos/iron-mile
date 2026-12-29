@@ -1,13 +1,13 @@
 import * as Device from 'expo-device';
 import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
+import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -30,56 +30,47 @@ function getDevMenuHint() {
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
+    <Screen style={styles.screen}>
+      <ThemedView style={styles.heroSection}>
+        <AnimatedIcon />
+        <ThemedText type="title" style={styles.title}>
+          Welcome to&nbsp;Expo
         </ThemedText>
+      </ThemedView>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <ThemedText type="code" style={styles.code}>
+        get started
+      </ThemedText>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <ThemedView type="backgroundElement" style={styles.stepContainer}>
+        <HintRow
+          title="Try editing"
+          hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+        />
+        <HintRow title="Dev tools" hint={getDevMenuHint()} />
+        <HintRow
+          title="Fresh start"
+          hint={<ThemedText type="code">npm run reset-project</ThemedText>}
+        />
+      </ThemedView>
+
+      {Platform.OS === 'web' && <WebBadge />}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
+  screen: {
     paddingHorizontal: Spacing.four,
+    paddingBottom: Spacing.three,
     alignItems: 'center',
     gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
   heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
     paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.five,
     gap: Spacing.four,
   },
   title: {

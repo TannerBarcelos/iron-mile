@@ -29,6 +29,21 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## iPhone Duo (first-class target)
+
+Every screen must work on the folded and unfolded iPhone Duo, and keep working when it is opened or closed while the app runs. Treat Expo and Apple developer docs as the sources for this.
+
+- Wrap screens in `Screen` (`src/components/screen.tsx`), or follow what it does.
+- Lay out from available space and size classes. Never branch on device model, orientation or screen size, and don't read `Dimensions.get('screen')` for layout.
+- Don't assume where the tab bar is or that left and right insets match. No hard-coded tab bar heights.
+- Don't lock orientation. The unfolded display ignores the lock.
+- Use `NativeTabs` and `Stack` so iOS places the bars. Give toolbar and tab items both an icon and a title.
+- For two-pane layouts, use `ArrangementView` from `@expo/ui/swift-ui` (iOS 27.1+).
+- `expo-hinge` is for interactions and effects, not for layout.
+- Test on the iPhone Duo simulator, folded and unfolded, as well as a regular iPhone.
+
+Docs: https://developer.apple.com/videos/play/tech-talks/111461/ and https://expo.dev/changelog/sdk-58
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
