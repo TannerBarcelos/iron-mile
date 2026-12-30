@@ -83,6 +83,32 @@ header p{color:var(--sub);margin-top:5px;font-size:16px;line-height:1.4;max-widt
 .ghost img{width:100%;height:100%;display:block;transform:scale(.55);transition:transform .16s}
 .ghost.over img{transform:scale(1)}
 .ghost.small img{transform:scale(.34)}.ghost.small.over img{transform:scale(.52)}
+.bar3,.traybed,.strip,.sound,.onend,.rack b{display:none}
+/* the live 3D bar: the number sits behind it, the tray glass too, and only the buttons sit in front */
+.live .plate,.live .grab,.live .ends,.live .rack img{display:none}
+.live .intro{z-index:0}
+.live .onend{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink)}
+.live .bar3{display:block;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.live .traybed{display:block;left:18px;right:18px;top:576px;height:96px;border-radius:32px;z-index:0}
+.phone.live .sides{top:576px;height:96px;padding:0 6px;z-index:2;background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.live .rack{height:100%}
+.live .rack button{height:100%;align-items:end;padding-bottom:9px;border-radius:26px;pointer-events:auto}
+.live .rack button:active{transform:none}
+.live .rack b{display:block;font:900 16px/1 var(--display)}
+.live .fields,.live .go,.live .tabs{z-index:2}
+.live .strip{display:block;z-index:2;left:18px;top:752px;width:104px;height:54px;border-radius:30px;font-size:16px;font-weight:650}
+.live .go{left:132px}
+.live .sound{display:grid;place-items:center;z-index:3;right:74px;top:66px;width:44px;height:44px;border-radius:50%}
+.sound[aria-pressed=false] .wave{display:none}
+.strip:active,.sound:active{transform:scale(.97)}
+.duo.live .bar3{right:auto;width:444px}
+.duo.live .traybed{left:94px;right:auto;width:330px;top:387px}
+.duo.live .sides{top:387px}
+.duo.live .strip{left:94px;top:557px;width:96px;height:46px;font-size:15px}
+.duo.live .go{left:200px;width:224px}
+.duo.live .sound{right:auto;left:380px;top:26px}
+.nobar.live .bar3,.nobar.live .traybed,.nobar.live .strip,.nobar.live .sound,.nobar.live .onend{display:none}
+.nobar.live .go{left:18px}.nobar.duo.live .go{left:94px;width:330px}
 /* today */
 .num.tight b{font-size:98px}
 .chart{left:24px;top:238px;width:342px;height:128px;overflow:visible}
@@ -337,7 +363,7 @@ input[type=range]::-moz-range-thumb{border:0;width:34px;height:22px;border-radiu
 <section class="study" id="s-today"><div class="scroller"><div class="phone" data-kind="today"></div></div><p class="cap"><b>Home tab: how are you, and what’s on?</b>It asks how recovered you feel, then shows your readiness and says why. Tap sleep or weight to see them first. Tap a workout to open it any time. All body numbers are samples, and the readiness formula is still a proposal.</p></section>
 <section class="study" id="s-workout"><div class="scroller"><div class="phone" data-kind="workout"></div></div><p class="cap"><b>Workout tab: what’s on this week, and today?</b>Tap a day to slide up its full workout. Plan week sets what goes on each day, and the info icon there opens a routine or run to look at first. Routines are saved lifts you can start, change or make. The plan and past days are samples.</p></section>
 <section class="study" id="s-lift"><div class="scroller"><div class="phone" data-kind="lift"></div></div><p class="cap"><b>Lift: what am I doing now?</b>Full screen. Type a weight or reps right on a set and tick it off. Tap the plates to load the bar. Add, remove or move exercises as you go. To move one, hold it and drag, or tap its two lines. If you changed the workout, Finish asks whether to update the routine.</p></section>
-<section class="study" id="s-load"><div class="scroller"><div class="phone" data-kind="load"></div></div><p class="cap"><b>Weight: what goes on the bar for this set?</b>Full screen. Opens from the plates on a set. Drag a plate onto the bar, or drag one off. Tapping works too, and so does typing the weight. Each plate goes on both ends.</p></section>
+<section class="study" id="s-load"><div class="scroller"><div class="phone" data-kind="load"></div></div><p class="cap"><b>Weight: what goes on the bar for this set?</b>Full screen. Opens from the plates on a set. Drag a plate to the end of the bar and push it along, or just tap it. Grab a plate and pull it off the end, and anything outside it comes too. Drag the empty space to look around. Typing the weight loads the bar for you.</p></section>
 <section class="study" id="s-form"><div class="scroller"><div class="phone" data-kind="form"></div></div><p class="cap"><b>Form: how should it move?</b>Full screen. Opens from the lift. Drag the slider to move the lifter through one deadlift.</p></section>
 <section class="study" id="s-trail"><div class="scroller"><div class="phone" data-kind="trail"></div></div><p class="cap"><b>Run: what does it feel like?</b>Full screen. Opens from Workout or Home. Drag along the hills to follow the route. The place and the hills are made up.</p></section>
 <section class="study wide" id="s-duo"><div class="scroller wideview"><div class="snap"><i></i><i></i><div class="phone duo" data-kind="duo"></div></div></div><div style="text-align:center"><div class="seg halves" role="group" aria-label="Side of the open phone"><button data-half="0">Left half</button><button data-half="1">Right half</button></div></div><p class="cap"><b>Duo: weight and form, side by side</b>The open iPhone Duo. Tabs sit on the side and nothing you tap crosses the fold.</p></section>
@@ -345,6 +371,8 @@ input[type=range]::-moz-range-thumb{border:0;width:34px;height:22px;border-radiu
 </main>
 <script src="images.js"></script>
 <script src="plates.js"></script>
+<script src="three.min.js"></script>
+<script src="bar3d.js"></script>
 <script>
 const TRAVEL=[0.0013, 0.0058, 0.0103, 0.0217, 0.0341, 0.0512, 0.07, 0.0918, 0.1155, 0.1408, 0.168, 0.196, 0.2255, 0.2552, 0.2858, 0.3161, 0.3468, 0.3764, 0.4054, 0.4329, 0.4588, 0.4828, 0.5042, 0.5233, 0.5391, 0.5518, 0.5603, 0.5648, 0.5676]; // bar height above the floor position, in meters, one value per lifter picture
 const ROUTE=[[86.0,318.0,474.0],[83.1,316.1,484.0],[80.1,314.4,494.0],[77.1,312.6,502.0],[74.2,310.9,509.0],[71.3,309.0,514.0],[68.5,307.0,518.0],[66.0,304.5,523.0],[64.5,301.5,530.0],[64.4,298.1,539.0],[65.4,294.7,549.0],[66.6,291.5,560.0],[67.7,288.2,570.0],[68.1,284.8,580.0],[67.0,281.6,591.0],[64.8,278.9,602.0],[62.3,276.5,613.0],[59.9,274.1,625.0],[58.2,271.1,638.0],[58.3,267.7,652.0],[59.9,264.6,665.0],[62.0,261.9,677.0],[64.3,259.3,689.0],[66.6,256.7,699.0],[68.8,254.1,708.0],[70.8,251.2,715.0],[72.4,248.2,719.0],[73.5,244.9,720.0],[74.3,241.6,718.0],[75.0,238.2,713.0],[75.7,234.8,706.0],[76.4,231.4,697.0],[77.2,228.1,688.0],[78.3,224.8,680.0],[80.1,221.9,673.0],[83.1,220.3,669.0],[86.6,220.0,669.0],[90.0,220.4,671.0],[93.4,220.8,674.0],[96.9,220.7,676.0],[98.8,218.1,675.0],[98.2,214.7,671.0],[97.3,211.4,665.0],[96.9,207.9,657.0],[97.7,204.6,650.0],[99.6,201.8,646.0],[101.9,199.2,646.0],[104.3,196.7,651.0],[106.8,194.3,658.0],[109.5,192.1,666.0],[112.2,190.1,674.0],[115.2,188.2,681.0],[118.2,186.7,690.0],[121.5,185.7,700.0],[125.0,185.7,713.0],[128.4,186.4,726.0],[131.6,187.5,738.0],[134.9,188.6,750.0],[138.2,189.6,760.0],[141.6,190.2,769.0],[145.0,189.6,778.0],[147.7,187.5,785.0],[149.7,184.7,791.0],[151.5,181.7,798.0],[153.4,178.9,805.0],[156.0,176.6,812.0],[159.3,176.1,818.0],[162.6,177.1,822.0],[165.7,178.7,823.0],[168.6,180.6,824.0],[171.4,182.6,826.0],[174.1,184.7,830.0],[176.9,186.7,835.0],[179.7,188.7,840.0],[182.7,190.6,844.0],[185.7,192.2,846.0],[189.0,193.2,846.0],[192.4,193.8,845.0],[195.8,194.1,842.0],[199.3,193.9,840.0],[202.7,193.4,837.0],[206.0,192.5,836.0],[209.2,191.1,835.0],[212.0,189.1,836.0],[213.6,186.1,838.0],[214.4,182.7,841.0],[215.0,179.3,846.0],[215.7,175.9,853.0],[216.8,172.7,862.0],[219.0,170.0,873.0],[221.6,167.7,883.0],[224.4,165.7,894.0],[227.4,164.0,902.0],[230.6,162.7,908.0],[233.9,162.0,913.0],[237.4,162.1,915.0],[240.6,163.3,916.0],[243.5,165.2,914.0],[246.2,167.3,911.0],[248.8,169.6,909.0],[251.5,171.8,907.0],[254.3,173.8,905.0],[257.3,175.4,903.0],[260.7,176.2,899.0],[264.1,176.0,894.0],[267.4,175.0,889.0],[270.6,173.8,884.0],[273.9,172.7,879.0],[277.3,171.9,874.0],[280.7,172.0,869.0],[284.1,172.6,863.0],[287.5,173.5,858.0],[290.8,174.5,853.0],[294.0,175.6,848.0],[297.2,176.9,842.0],[300.3,178.4,837.0],[303.3,180.2,832.0],[305.9,182.5,829.0],[307.3,185.5,827.0],[306.5,188.8,827.0],[304.7,191.8,827.0],[302.7,194.6,829.0],[300.7,197.4,831.0],[298.9,200.3,835.0],[297.7,203.6,838.0],[298.5,206.8,842.0],[301.1,209.1,843.0],[304.1,210.7,843.0],[307.3,212.0,840.0],[310.6,213.2,836.0],[313.8,214.4,831.0],[317.0,215.7,826.0],[320.1,217.2,821.0],[323.0,219.1,818.0],[325.5,221.5,815.0],[328.0,223.9,811.0],[330.4,226.4,804.0],[332.6,229.0,792.0],[334.8,231.7,776.0],[336.8,234.5,757.0],[338.4,237.6,737.0],[339.7,240.8,719.0],[340.2,244.2,704.0],[339.5,247.6,693.0],[338.0,250.6,685.0],[336.0,253.5,681.0],[333.8,256.1,678.0],[331.4,258.6,675.0],[328.9,260.9,672.0],[326.2,263.2,668.0],[323.5,265.3,662.0],[320.7,267.3,655.0],[317.7,269.1,645.0],[314.7,270.7,632.0],[311.4,271.7,620.0],[307.9,271.8,611.0],[304.6,271.2,605.0],[301.3,270.1,602.0],[298.0,268.9,601.0],[294.8,267.7,600.0],[291.4,267.0,600.0],[288.0,267.2,600.0],[284.6,267.8,603.0],[281.3,268.9,605.0],[278.4,270.8,607.0],[275.8,273.1,606.0],[273.7,275.8,603.0],[272.0,278.8,599.0],[270.5,281.9,597.0],[269.2,285.1,596.0],[267.8,288.3,596.0],[266.4,291.4,597.0],[264.8,294.5,598.0],[262.9,297.4,599.0],[260.4,299.7,600.0],[257.2,300.7,604.0],[253.7,300.3,609.0],[250.4,299.3,615.0],[247.2,298.1,620.0],[244.0,296.7,623.0],[240.8,295.5,625.0],[237.4,294.9,627.0],[234.2,295.9,629.0],[232.3,298.7,632.0],[231.0,302.0,634.0],[229.8,305.2,634.0],[227.8,308.0,633.0],[224.7,309.1,630.0],[221.3,308.5,627.0],[218.0,307.3,625.0],[214.8,306.0,625.0],[211.6,304.7,628.0],[208.4,303.6,631.0],[205.0,303.1,632.0],[201.7,304.2,631.0],[199.8,307.0,628.0],[198.7,310.3,622.0],[197.9,313.7,615.0],[197.3,317.1,608.0],[196.7,320.5,602.0],[196.1,323.9,598.0],[195.4,327.2,598.0],[194.2,330.5,601.0],[191.6,332.6,606.0],[188.3,332.0,610.0],[185.3,330.3,613.0],[182.4,328.4,613.0],[179.5,326.6,612.0],[176.1,325.8,609.0],[173.1,327.2,605.0],[170.9,329.9,601.0],[169.1,332.8,596.0],[167.4,335.9,590.0],[165.7,338.9,581.0],[163.7,341.7,572.0],[161.1,343.9,561.0],[157.9,345.2,550.0],[154.5,345.7,540.0],[151.0,345.5,532.0],[147.6,344.9,524.0],[144.3,343.9,517.0],[141.2,342.6,510.0],[138.4,340.6,502.0],[135.8,338.2,496.0],[133.5,335.7,491.0],[131.1,333.2,487.0],[128.6,330.8,482.0],[126.0,328.6,475.0],[122.9,327.0,466.0],[119.5,326.6,454.0],[116.1,327.2,442.0],[112.8,328.3,432.0],[109.6,329.4,425.0],[106.2,330.1,420.0],[102.8,329.9,420.0],[99.6,328.7,423.0],[96.7,326.8,429.0],[94.0,324.6,438.0],[91.4,322.3,447.0],[88.7,320.1,456.0],[86.0,318.0,474.0]]; // x, y on the map and elevation in feet
@@ -373,10 +401,10 @@ Home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',Workout:'M7 7v10M3.5 10v4M17 7v10M20.5 10v4M
 const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${n=='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const tabs=now=>`<nav class="tabs glass" aria-label="App tabs">${['Home','Workout','Feed','Coach','You'].map(t=>`<button data-tab="${t}"${t==now?' aria-current="page"':''}>${icon(t)}${t}</button>`).join('')}</nav>`;
 const status=`<div class="status" aria-hidden="true"><span>9:41</span><i></i><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.6" fill="none" stroke="currentColor" opacity=".5"/><rect x="2.4" y="2.4" width="16" height="8.2" rx="2" fill="currentColor"/></svg></div><div class="home"></div>`;
-const head=`<div class="intro"><p class="kick" data-kick></p><h2 data-setname></h2><div class="num"><b data-weight></b><span>lb</span></div></div><button class="back glass" data-open="lift" aria-label="Back to the lift">${icon('close',20)}</button>`;
+const head=`<div class="intro"><p class="kick" data-kick></p><h2 data-setname></h2><div class="num"><b data-weight></b><span>lb</span></div><p class="onend" data-onend aria-live="polite"></p></div><button class="back glass" data-open="lift" aria-label="Back to the lift">${icon('close',20)}</button>`;
 const fields=k=>`<div class="row fields"><label>Weight, lb<input id="${k}-weight" data-field="weight" inputmode="decimal" autocomplete="off"></label><label>Reps<input id="${k}-reps" data-field="reps" inputmode="numeric" autocomplete="off"></label><div>Sets done<b data-sets></b></div></div>`;
-const rack=[45,35,25,10,5,2.5].map(d=>`<button class="p${Math.floor(d)}" data-add="${d}" aria-label="Add a ${d} to each end"><img src="${PLATES[d]}" alt="" draggable="false"></button>`).join('');
-const load=k=>`<p class="nobarnote">There is no bar on this lift. Type the weight below.</p><img class="plate" data-plate alt="" draggable="false"><div class="grab" data-grab></div><div class="row sides glass"><div class="ends"><p data-side aria-live="polite"></p><button class="off" data-off aria-label="Take off the outside plate on each end">Take off</button></div><div class="rack" role="group" aria-label="Plates">${rack}</div></div>`+fields(k);
+const rack=[45,35,25,10,5,2.5].map(d=>`<button class="p${Math.floor(d)}" data-add="${d}" aria-label="Add a ${d} to each end"><img src="${PLATES[d]}" alt="" draggable="false"><b aria-hidden="true">${d}</b></button>`).join('');
+const load=k=>`<p class="nobarnote">There is no bar on this lift. Type the weight below.</p><img class="plate" data-plate alt="" draggable="false"><div class="grab" data-grab></div><div class="traybed glass"></div><canvas class="bar3" data-bar3 role="img" aria-label="3D bar with the plates for this set"></canvas><button class="sound glass" data-sound aria-label="Sound" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor"/><path class="wave" d="M14.5 8q2 3 0 6M17 5.5q4 5.5 0 11"/></svg></button><div class="row sides glass"><div class="ends"><p data-side aria-live="polite"></p><button class="off" data-off aria-label="Take off the outside plate on each end">Take off</button></div><div class="rack" role="group" aria-label="Plates">${rack}</div></div>`+fields(k)+'<button class="strip glass" data-strip>Strip bar</button>';
 const lifter=k=>`<div class="body" role="img" aria-label="3D lifter doing a deadlift"><img data-man alt=""><img data-bar alt=""></div><div class="height"><b data-inches></b>inches off<br>the floor</div><div class="row scrub glass"><button class="play" data-play></button><div><p data-cue></p><small data-cue2></small><input type="range" id="${k}-lift" data-lift min="0" max="28" aria-label="Lift position"></div></div>`;
 const go='<button class="go" data-go></button>';
 /* Sample body numbers. Each list ends with today. */
@@ -428,9 +456,11 @@ function hills(n){return ridge(n)+`L${n} 72L0 72Z`}
 $$('.phone').forEach(p=>{const k=p.dataset.kind;p.innerHTML=views[k]();p.classList.toggle('full',['lift','load','form','trail'].includes(k))});
 
 function eachSide(w){let rem=(w-45)/2,out=[];for(const d of [45,35,25,10,5,2.5])while(rem>=d){out.push(d);rem-=d}return out}
+// The plates you put on a set stay in the order you put them on. A typed weight gets the fewest plates.
+const onEnd=l=>{const p=l[3];return p&&45+2*p.reduce((t,d)=>t+d,0)==l[0]?p:eachSide(l[0])};
 function inWords(a){ // [45,45,2.5] reads "Two 45s and a 2.5"
  const n={};a.forEach(d=>n[d]=(n[d]||0)+1);
- const t=[...new Set(a)].map(d=>n[d]>1?`${['two','three'][n[d]-2]} ${d}s`:`a ${d}`);
+ const t=[...new Set(a)].map(d=>n[d]>1?`${['two','three','four','five','six','seven','eight','nine','ten'][n[d]-2]||n[d]} ${d}s`:`a ${d}`);
  const s=t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0]||'nothing, just the bar';
  return s[0].toUpperCase()+s.slice(1)}
 const cues=[[0,'Set up','Bar over mid-foot, back flat.'],[3,'Off the floor','Push the floor away.'],[12,'Past the knee','Keep the bar close to your legs.'],[19,'Drive the hips','Push your hips to the bar.'],[26,'Lockout','Stand tall. Don’t lean back.']];
@@ -475,25 +505,25 @@ function logSet(i){if(!ex())return;sets()[i][2]=true;state.going=true;buzz(14);
 const last=(id,i)=>id=='deadlift'?[[215,5],[215,5],[215,4]][i]:i<LIB[id][4]?[LIB[id][2]-5,LIB[id][3]]:null;
 const row=i=>{const id=ex().id,l=last(id,i),eq=LIB[id][1];return `<div class="set" data-row="${i}"><button class="last" data-last="${i}"${l?` aria-label="Set ${i+1}. Last time ${l[0]} pounds for ${l[1]}. Copy it"`:' disabled'}><b>Set ${i+1}</b>${l?l.join(' × '):'New'}</button><input class="lb" id="set-${i}-weight" data-field="weight" data-k="${i}" inputmode="decimal" autocomplete="off" aria-label="Set ${i+1} weight in pounds">${eq=='bar'?`<button class="plates" data-set="${i}"></button>`:`<span class="eq">${eq=='dumbbells'?'each hand':'machine'}</span>`}<input class="rp" id="set-${i}-reps" data-field="reps" data-k="${i}" inputmode="numeric" autocomplete="off" aria-label="Set ${i+1} reps"><button class="tick" data-tick="${i}" aria-label="Set ${i+1} done"><i>${icon('check',19)}</i></button></div>`};
 // The plates on one end of the bar, inside plate first, the way they sit on the bar.
-function stack(w){
- const s=eachSide(w),n=s.length,step=n>4?8:n>3?10:12,left=(74-40-step*(n-1))/2;
+function stack(s){
+ const n=s.length,step=n>5?34/(n-1):n>4?8:n>3?10:12,left=(74-40-step*(n-1))/2;
  if(!n)return `<span class="stack bare"><img src="${IMAGES.w45}" alt=""></span>`;
  return '<span class="stack">'+s.map((d,i)=>{const z=d>=10?40:d==5?31:28;return `<img src="${PLATES[d]}" alt="" width="${z}" height="${z}" style="left:${left+i*step+(40-z)/2}px;top:${1+(40-z)/2}px">`}).join('')+'</span>'}
-function plates(i,w){const b=$(`[data-set="${i}"]`);if(!b||b.dataset.w==w)return;b.dataset.w=w;b.innerHTML=stack(w);b.setAttribute('aria-label',`Set ${i+1} plates on each end: ${inWords(eachSide(w))}. Open the bar`)}
+function plates(i,s){const b=$(`[data-set="${i}"]`);if(!b||b.dataset.w==s.join())return;b.dataset.w=s.join();b.innerHTML=stack(s);b.setAttribute('aria-label',`Set ${i+1} plates on each end: ${inWords(s)}. Open the bar`)}
 function draw(){
- sets()[state.cur]=[state.weight,state.reps,sets()[state.cur][2]];
+ sets()[state.cur]=[state.weight,state.reps,...sets()[state.cur].slice(2)];
  drawLists();
  const SETS=sets().length,rows=$('[data-rows]'),bar=onABar(),lift=ex()?LIB[ex().id][0]:'New workout';
  if(rows&&rows.key!==ex().id+SETS){rows.key=ex().id+SETS;rows.innerHTML=sets().map((l,i)=>row(i)).join('')}
  $$('.phone').forEach(p=>{p.classList.toggle('nobar',!bar);p.classList.toggle('otherlift',p.dataset.kind=='form'&&ex()?.id!='deadlift')});
- const {weight:w,frame:f}=state,sides=eachSide(w);
- set('[data-weight]',''+w);
+ const {weight:w,frame:f}=state,sides=onEnd(sets()[state.cur]);
+ $$('[data-weight]').forEach(e=>{if(!(bar&&barIn(e))&&e.textContent!==''+w)e.textContent=w});
  $$('[data-plate]').forEach(e=>{if(!bar)return;e.src=IMAGES['w'+w];if(shown!==null&&shown!==w){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}});
  shown=w;
  const words=warning||inWords(sides);
  $$('[data-side]').forEach(e=>{const h=(warning?'Check the numbers':swapped?'Same weight, fewer plates':'On each end')+'<strong>'+words+'</strong>';if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.classList.toggle('long',words.length>22)});
- $$('[data-add]').forEach(b=>b.disabled=w+2*b.dataset.add>MAX);
- $$('[data-off]').forEach(b=>b.disabled=!sides.length);
+ $$('[data-add]').forEach(b=>b.disabled=!barIn(b)&&w+2*b.dataset.add>MAX);
+ $$('[data-off],[data-strip]').forEach(b=>b.disabled=!sides.length);if(bar)BARS.forEach(b=>b.sync(sides));
  $$('[data-field]').forEach(e=>{const {k,field}=e.dataset,v=k?sets()[k][field=='reps'?1:0]:state[field];if(e!==document.activeElement)e.value=v});
  $$('[data-grab]').forEach(e=>e.classList.toggle('bare',!sides.length));
  const n=count(),going=state.going,c0=state.cur,cur=now(),mine=sets()[c0][2];
@@ -505,7 +535,7 @@ function draw(){
  set('[data-workname]',workName());$('[data-do=finish]').hidden=!going;
  set('[data-workkick]',!W?'No exercises yet':going?(n==SETS&&more<0?'All sets done':`Lift ${state.work.at+1} of ${W}, set ${Math.min(cur<0?SETS:cur+1,SETS)} of ${SETS}`):`${W} lift${W>1?'s':''}, about ${minutes(X.map(e=>e.log.length))} min`);
  const next=$('.ex [data-next]');if(next&&bar)next.src=IMAGES['w'+sets()[active()][0]];
- $$('[data-row]').forEach((b,k)=>{plates(k,sets()[k][0]);if(going&&k==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');$('.tick',b).setAttribute('aria-pressed',sets()[k][2])});
+ $$('[data-row]').forEach((b,k)=>{plates(k,onEnd(sets()[k]));if(going&&k==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');$('.tick',b).setAttribute('aria-pressed',sets()[k][2])});
  if(rows){$('[data-addset]').disabled=SETS>=8;$('[data-dropset]').disabled=SETS<2||sets()[SETS-1][2]}
  set('[data-main]',!W?'Add an exercise':going&&n==SETS?(more<0?'Finish workout':`Next, ${LIB[X[more].id][0]}`):going?`Log set ${cur+1}: ${sets()[cur][0]} lb × ${sets()[cur][1]}`:'Start workout');
  if(bar)barWeight=w;
@@ -743,6 +773,7 @@ function typed(e){
 let dirty=null;
 function commit(){const t=dirty,a=document.activeElement;dirty=null;if(t&&t.isConnected)typed(t);if(a&&a.dataset&&a.dataset.field)a.blur()}
 let playing=0,timer=0,toastTimer;
+const BARS=[];let loud=true,lastPhone=null; // the live 3D bars on screen
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 function stop(){cancelAnimationFrame(playing);playing=0}
 function play(){
@@ -762,10 +793,12 @@ function toast(phone,text,back){clearTimeout(toastTimer);undo=back||null;$$('.to
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||dragged||carry)return;const d=b.dataset;commit();
  if(d.do)doing[d.do](d.a,d.b);
- else if(d.add){fly(b);addPair(+d.add)}
+ else if(d.add){const live=barIn(b);if(live)live.tap(+d.add);else{fly(b);addPair(+d.add)}}
+ else if('strip' in d){loaded([]);buzz(8)}
+ else if('sound' in d){loud=!loud;$$('[data-sound]').forEach(x=>x.setAttribute('aria-pressed',loud));barIn(b)?.tick()}
  else if(d.tick){const i=+d.tick;if(sets()[i][2]){sets()[i][2]=false;pick(i)}else logSet(i);draw()}
  else if(d.last){pick(+d.last);[state.weight,state.reps]=last(ex().id,+d.last);buzz(6);draw()}
- else if('addset' in d){const l=sets()[sets().length-1];sets().push([l[0],l[1],false]);if(state.going)pick(active());draw()}
+ else if('addset' in d){const l=sets()[sets().length-1];sets().push([l[0],l[1],false,l[3]]);if(state.going)pick(active());draw()}
  else if('dropset' in d){sets().pop();pick(active());draw()}
  else if('off' in d)takeOff();
  else if(d.metric){state.metric=d.metric;draw()}
@@ -783,7 +816,7 @@ document.addEventListener('click',e=>{
  else if(d.half){const s=$('.wideview');s.scrollTo({left:+d.half*s.scrollWidth/2,behavior:still.matches?'auto':'smooth'})}
 });
 document.addEventListener('input',e=>{const d=e.target.dataset;
- if(d.field){dirty=e.target;const v=+e.target.value;if(d.k&&d.field=='weight'&&onABar()&&v>=MIN&&v<=MAX&&v%5==0)plates(d.k,v)}
+ if(d.field){dirty=e.target;const v=+e.target.value;if(d.k&&d.field=='weight'&&onABar()&&v>=MIN&&v<=MAX&&v%5==0)plates(d.k,eachSide(v))}
  if('lift' in d){stop();state.frame=+e.target.value;draw()}
  if('trail' in d){if(state.run=='on'){clearInterval(timer);state.run='idle'}state.mile=+e.target.value;draw()}});
 document.addEventListener('change',e=>{if(e.target.dataset.field){dirty=null;typed(e.target)}});
@@ -801,7 +834,7 @@ const middle=e=>{const b=e.getBoundingClientRect();return [b.left+b.width/2,b.to
 function fly(b){const z=$('[data-grab]',b.closest('.phone'));if(still.matches||!z)return;const g=lift(+b.dataset.add,...middle(b));gone(g,...middle(z))}
 document.addEventListener('pointerdown',e=>{
  if(hand||e.button)return;
- const from=e.target.closest('[data-add]:not(:disabled),[data-grab]:not(.bare)');if(!from)return;
+ const from=e.target.closest('[data-add]:not(:disabled),[data-grab]:not(.bare)');if(!from||from.closest('.live'))return;
  commit();
  hand={id:e.pointerId,from,phone:from.closest('.phone'),d:+from.dataset.add||0,x:e.clientX,y:e.clientY,g:null,over:false};
  try{from.setPointerCapture(e.pointerId)}catch{}
@@ -828,7 +861,20 @@ function release(e){
 }
 document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
 const root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)');
-function theme(){const t=state.theme=='system'?(root.dataset.theme||(dark.matches?'dark':'light')):state.theme;root.dataset.mode=t;$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==state.theme))}
+// The live 3D bar on the Weight and Duo screens. Where 3D can't run, the pictures above stay and still work.
+function barIn(e){return BARS.find(b=>b.phone.contains(e))}
+function loaded(list){warning='';swapped=false;state.weight=45+2*list.reduce((t,d)=>t+d,0);sets()[state.cur]=[state.weight,state.reps,sets()[state.cur][2],list];draw()}
+for(const t of ['pointerdown','focusin'])document.addEventListener(t,e=>lastPhone=e.target.closest?.('.phone')||lastPhone,true);
+if(window.makeBar&&window.THREE&&window.IntersectionObserver)$$('[data-bar3]').forEach(c=>{
+ const phone=c.closest('.phone'),words=$('[data-onend]',phone),off=()=>{phone.classList.remove('live');const i=BARS.findIndex(b=>b.phone===phone);if(i>=0)BARS.splice(i,1);draw()};
+ phone.classList.add('live');
+ const see=new IntersectionObserver(async es=>{if(!es.some(e=>e.isIntersecting))return;see.disconnect();
+  try{await document.fonts?.load('900 60px Archivo','0123456789')}catch{}
+  let bar=null;try{bar=makeBar(phone,{max:MAX,buzz,commit,changed:loaded,lost:off,calm:()=>still.matches,dark:()=>root.dataset.mode=='dark',mine:()=>lastPhone===phone,loud:()=>loud&&lastPhone===phone,
+   words(list,note){const t=warning||note||(list.length?inWords(list)+' on each end':'Just the bar');if(words.textContent!==t)words.textContent=t}})}catch(e){console.warn(e)}
+  if(!bar)return off();BARS.push(bar);draw()});
+ see.observe(c)});
+function theme(){const t=state.theme=='system'?(root.dataset.theme||(dark.matches?'dark':'light')):state.theme;root.dataset.mode=t;$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==state.theme));BARS.forEach(b=>b.wake())}
 dark.onchange=theme;new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});
 function choose(s){state.study=s;$$('.study').forEach(e=>e.classList.toggle('on',e.id=='s-'+s));$$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));fit()}
 function open(s){choose(s);try{history.replaceState(null,'','#'+s)}catch{}const p=$('#s-'+s+' .phone');p.tabIndex=-1;p.focus({preventScroll:true});if(root.clientWidth>1239)p.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}

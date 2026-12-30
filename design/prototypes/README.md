@@ -17,7 +17,7 @@ Clickable web pages and sketches that explore how Ironmile could look and work. 
 | --- | --- | --- | --- |
 | [titanium-ember](titanium-ember/index.html) | The official look on the Today, Training, Community and Duo views, in light and dark. Copy colors from here. This is the file from Dec 30, 2026, 1:12 AM Pacific. A newer one may exist. | Dec 30, 2026 | Current |
 | [rack-icon](rack-icon) | The Rack symbol in Ember red, black and white, as SVG and PNG. An icon study Tanner liked on Dec 30. The final logo is still open. | Dec 30, 2026 | Current colors, logo not final |
-| [today-studies](today-studies/index.html) | Home and Workout tabs, the week plan, a full lift, setting the weight on a 3D bar, form, a run, and iPhone Duo. A good reference for the week plan, the set list and logging. Don't copy how it adds weight to the bar: Tanner said on Dec 30 that part is wrong. Use 3d-kit for that. This is the version from Dec 29, 2026, 8:33 PM Pacific. A newer one may exist. | Dec 29, 2026 | Superseded: older blue |
+| [today-studies](today-studies/index.html) | Home and Workout tabs, the week plan, a full lift, setting the weight on a 3D bar, form, a run, and iPhone Duo. The best reference for lifting and logging. It adds weight to the bar the way 3d-kit does. This is the version from Dec 30, 2026, 1:45 AM Pacific. A newer one may exist. | Dec 30, 2026 | Superseded: older blue |
 | [streak-studies](streak-studies/index.html) | The You tab with a streak card that opens Map, Bar, Climb and Balance. `first-version` holds the earlier five-screen version. | Dec 29, 2026 | Superseded: older blue |
 
 ## Earlier explorations
@@ -55,6 +55,7 @@ Rough first ideas in [early-sketches](early-sketches), made Dec 11 to 15, 2026, 
 - The 3D human comes from MakeHuman, which releases its models under CC0.
 - The plates, bar and hill map are renders made for Ironmile.
 - The large numbers use Archivo, under the SIL Open Font License. The license text is in [OFL.txt](OFL.txt).
+- `today-studies` includes three.js 0.160.0 under the MIT License. See `today-studies/THREE-LICENSE.txt`.
 - The exercise names searched in `form-lab` came from an outside list. Its source and license are not confirmed yet, so check them before using the list in the app.
 
 These are copies of the original pages. One link was changed: in `design-systems`, the 3D bar buttons now open `../3d-kit/index.html` instead of a private page. When a prototype changes, replace its folder and update its row here.
