@@ -50,7 +50,8 @@ Design references live in `design/prototypes/`. Read `design/prototypes/README.m
 
 - The "Ironmile design log" page in Craft is the source for decisions. If a prototype disagrees with it, go by Craft.
 - These are references only. Never import or bundle them into the app.
-- Titanium × Ember is the official look. Take colors from `design/prototypes/titanium-ember`.
+- There is one prototype, `design/prototypes/ironmile`. Change it in place instead of adding another beside it.
+- Titanium × Ember is the official look. Take colors from `design/prototypes/ironmile/themes.js`.
 
 ## Building with EAS
 

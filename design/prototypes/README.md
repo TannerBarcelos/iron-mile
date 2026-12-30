@@ -1,12 +1,12 @@
-# Ironmile prototypes
+# Ironmile prototype
 
-Clickable web pages that show how Ironmile should look and work today. They are design references. None of this is app code, and nothing in the app should import it.
+One clickable web page that shows how Ironmile should look and work today. It is a design reference. None of this is app code, and nothing in the app should import it.
 
-**Decisions live in Craft, not here.** Read the "Ironmile design log" page first (Craft page id `42d50087-a0a0-7d8d-4810-1155166376f3`). It says what is decided, what is good for now and what is still open. Colors, type and theme rules are on "Ironmile design language and UI framework" (`0a1071ce-68b5-e24f-c420-10c48b5b7484`). If a prototype and Craft disagree, go by Craft.
+**Decisions live in Craft, not here.** Read the "Ironmile design log" page first (Craft page id `42d50087-a0a0-7d8d-4810-1155166376f3`). It says what is decided, what is good for now and what is still open. Colors, type and theme rules are on "Ironmile design language and UI framework" (`0a1071ce-68b5-e24f-c420-10c48b5b7484`). If the prototype and Craft disagree, go by Craft.
 
 ## Decided
 
-A short copy of the design decisions these pages show, as of Dec 30, 2026.
+A short copy of the design decisions this prototype shows, as of Dec 30, 2026.
 
 - **Color:** Titanium × Ember is the default. Red on graphite, silver and white.
 - **Themes:** Ember, Platform and Mulberry are free. Volt, Spruce and Titanium are locked. Each works in Light, Dark and System.
@@ -16,30 +16,43 @@ A short copy of the design decisions these pages show, as of Dec 30, 2026.
 - **Reordering:** you can reorder exercises in a lift and in a routine.
 - **Likes:** liking a post adds a 10 lb plate to its bar.
 
-## Prototypes
+## Open it
 
-Only current work is kept here. Where two pages overlap, `titanium-ember` wins.
+Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing to build. Every screen has its own link, such as `index.html#load`.
 
-| Folder | What to use it for | Status |
+| Screens | Link names | Status |
 | --- | --- | --- |
-| [titanium-ember](titanium-ember/index.html) | **Start here.** The official look, and how to log a set: the week, the day's routine, then a strip of done, current and next sets with weight and rep controls. Slide plates all the way onto the bar, or swipe dumbbells and kettlebells. Also shows Today, Run, Form, Feed, Coach, You and iPhone Duo. | Official look |
-| [color-studies](color-studies/index.html) | All six day-one themes side by side on the same screens. | Themes decided |
-| [today-studies](today-studies/index.html) | Home, planning the week, saved routines, reordering exercises, and a full lift and run. | Behavior is good for now. Still in the older blue |
-| [streak-studies](streak-studies/index.html) | The streak card on You, which opens Map, Bar, Climb and Balance. | Behavior is good for now. Still in the older blue |
-| [form-lab](form-lab/index.html) | One 3D human for the exercise library and the form review, with a working bar tracker and the math shown. | Still being explored, in older colors |
-| [rack-icon](rack-icon) | The Rack symbol in Ember red, black and white, as SVG and PNG. | Liked. The final logo is still open |
+| Home, Workout, Feed, Coach, You | `today` `workout` `feed` `coach` `you` | Tabs decided. The order of You is open |
+| Log a set, whole workout | `load` `lift` | Good for now |
+| Run | `trail` | Good for now |
+| Form, exercise library, form review | `form` `library` `review` | Still being explored |
+| Streak | `streak` | Good for now |
+| Settings, with all six themes | `prefs` | Themes decided. How you unlock three of them is open |
+| iPhone Duo, open | `duo` | Ideas liked. What ships first is open |
+
+[rack-icon](rack-icon) holds the Rack symbol in Ember red, black and white, as SVG and PNG. Liked, but the final logo is still open.
+
+## The files in `ironmile`
+
+| File | What it does |
+| --- | --- |
+| `themes.js` | Every color, for all six themes in light and dark. It also recolors the pictures. **Take colors from here.** |
+| `app.js`, `app.css` | The screens and how they behave |
+| `bar3d.js` | The 3D bar you load by dragging plates |
+| `you.js` | The streak card and the four streak views. The streak rules are near the top |
+| `form.html` | The 3D human, the exercise library and form review. Open it by itself to see the math |
+| `pictures.js`, `bar-pictures.js` | Renders of the plates, bar, dumbbells, kettlebells, lifter and hill map |
 
 ## Good to know
 
-- Open a folder's `index.html` in a browser. Keep the files in a folder together, because some pages load images from the file beside them. `form-lab` needs internet.
-- People, workouts, body numbers and routes are made up. The bar scan is pretend. The weights are stand-ins until the Blender models are done.
+- People, workouts, body numbers and routes are made up. The bar scan and the Coach chat are pretend. The weights are stand-ins until the Blender models are done.
 - Liquid Glass here is a web imitation. The app should use the phone's own controls.
-- When a prototype changes, replace its folder and update its row here. When one is replaced for good, delete it. Older explorations, such as the 3D kit and the logo studies, are in the git history at commit `ce3a71d`.
+- Change this prototype in place. Don't add a second one beside it. Earlier designs are in the git history: the five separate pages at commit `355ffd1`, and the 3D kit and logo studies at `ce3a71d`.
 
 ## Where the pieces came from
 
 - The 3D human comes from MakeHuman, which releases its models under CC0.
 - The plates, bar and hill map are renders made for Ironmile.
 - The large numbers use Archivo, under the SIL Open Font License. The license text is in [OFL.txt](OFL.txt).
-- `today-studies` includes three.js 0.160.0 under the MIT License. See `today-studies/THREE-LICENSE.txt`.
-- The exercise names searched in `form-lab` came from an outside list. Its source and license are not confirmed yet, so check them before using the list in the app.
+- three.js 0.160.0 is under the MIT License. See [THREE-LICENSE.txt](ironmile/THREE-LICENSE.txt).
+- The longer exercise list in the library comes from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is in the public domain (Unlicense).

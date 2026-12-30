@@ -4,7 +4,7 @@ window.makeBar=(phone,api)=>{
 const T=window.THREE,canvas=phone.querySelector('[data-bar3]'),numEl=phone.querySelector('[data-weight]');
 if(!T||!canvas)return null;
 let R;try{R=new T.WebGLRenderer({canvas,alpha:true,antialias:true})}catch{return null}
-const duo=phone.matches('.duo'),VIEW=duo?{dist:3.15,x:37,y:-9,tray:.88}:{dist:2.75,x:0,y:0,tray:1};
+const duo=phone.matches('.duo'),VIEW=duo?{dist:3.5,x:37,y:-34,tray:.8}:{dist:3.3,x:0,y:-16,tray:.94}; // the bar sits a little above the middle, over the tray
 const calm=()=>api.calm();
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -33,6 +33,9 @@ const arc=(g,text,r,mid,size,flip)=>{g.font=`900 ${size}px Archivo, "Arial Black
  const ws=[...text].map(c=>g.measureText(c).width*1.04),tot=ws.reduce((a,b)=>a+b,0)/r;let a=mid-(flip?-1:1)*tot/2;
  [...text].forEach((c,i)=>{const s=(flip?-1:1)*ws[i]/r;a+=s/2;g.save();g.translate(Math.cos(a)*r,Math.sin(a)*r);g.rotate(a+(flip?-1:1)*Math.PI/2);g.fillText(c,0,0);g.restore();a+=s/2})};
 const cache={};
+// The 45s follow the color theme, so they can be repainted: the plate itself, then the letters.
+function recolor(){const [c,ink]=api.plate();SPEC[45][2]=c;SPEC[45][3]=ink;const p=cache[45];if(p){p.m.color.set(c);p.letters(ink)}}
+recolor();
 function plateParts(w){
  if(cache[w])return cache[w];
  const [rad,th,col,ink]=SPEC[w],h=th/2,big=rad>.13,hub=big?.058:.038,rec=Math.min(.007,h*.42),rim=big?.034:.010,b=Math.min(.005,h*.4);
@@ -40,13 +43,14 @@ function plateParts(w){
  const pts=[...half,...half.slice().reverse().map(([r,y])=>[r,-y]),half[0]].map(([r,y])=>new T.Vector2(r,y));
  const body=new T.LatheGeometry(pts.reverse(),96);body.rotateZ(-Math.PI/2);
  const inner=hub+.007,outer=rad-rim-.008,band=outer-inner,px=512/outer;
- const tex=canvasTex(1024,1024,(g,s)=>{g.translate(s/2,s/2);g.fillStyle=ink;const r=(inner+band/2)*px,name=String(w);
+ let pen;const write=ink=>{const g=pen;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1024,1024);g.translate(512,512);g.fillStyle=ink;const r=(inner+band/2)*px,name=String(w);
   if(big){arc(g,name+' LB',r,-Math.PI/2,band*px*.74);arc(g,'IRONMILE',r,Math.PI/2,band*px*.54,true)}
-  else{arc(g,name,r,-Math.PI/2,band*px*1.05);arc(g,'LB',r,Math.PI/2,band*px*.8,true)}});
+  else{arc(g,name,r,-Math.PI/2,band*px*1.05);arc(g,'LB',r,Math.PI/2,band*px*.8,true)}};
+ const tex=canvasTex(1024,1024,g=>{pen=g;write(ink)});
  tex.colorSpace=T.SRGBColorSpace;
  const face=new T.RingGeometry(inner,outer,72),f1=face.clone().rotateY(Math.PI/2).translate(h-rec+.0006,0,0),f2=face.clone().rotateY(-Math.PI/2).translate(-(h-rec+.0006),0,0);
  const insert=big?new T.CylinderGeometry(.05,.05,th+.0012,48,1).rotateZ(-Math.PI/2):null;
- return cache[w]={body,m:mat(col,.5),faces:[f1,f2],fm:new T.MeshStandardMaterial({map:tex,transparent:true,roughness:.55,envMapIntensity:1.25,polygonOffset:true,polygonOffsetFactor:-2}),insert}}
+ return cache[w]={body,m:mat(col,.5),faces:[f1,f2],fm:new T.MeshStandardMaterial({map:tex,transparent:true,roughness:.55,envMapIntensity:1.25,polygonOffset:true,polygonOffsetFactor:-2}),insert,letters:ink=>{write(ink);tex.needsUpdate=true}}}
 function plateMesh(w,sh=true){const p=plateParts(w),g=new T.Group(),add=(geo,m,s)=>{const x=new T.Mesh(geo,m);x.castShadow=x.receiveShadow=s;g.add(x)};
  add(p.body,p.m,sh);p.faces.forEach(f=>add(f,p.fm,false));if(p.insert)add(p.insert,steel,false);return g}
 
@@ -81,7 +85,7 @@ function spawn(w){const g=plateMesh(w),m=plateMesh(w),[rad,th]=SPEC[w];scene.add
 const fromTray=(p,t)=>{p.pos.copy(t.g.position);p.from.copy(p.pos);p.s=p.s0=t.g.scale.x;p.q.copy(t.g.quaternion);t.pop=0};
 const say=m=>{tone(160,.2,.12,'triangle');note=m;noteT=performance.now()+1900;paint();wake()};
 const paint=()=>api.words(names(on.filter(p=>p.landed)),note);
-const writeNum=()=>{const g=total(),t=''+(shown===g?g:Math.round(shown));if(numEl.textContent!==t)numEl.textContent=t};
+const writeNum=()=>{if(api.quiet())return;const g=total(),t=''+(shown===g?g:Math.round(shown));if(numEl.textContent!==t)numEl.textContent=t};
 const changed=()=>{loading=null;job++;goal=names(on).join();api.changed(names(on))};
 function put(w){const p=spawn(w);fromTray(p,tray.find(t=>t.w===w));on.push(p);wake()}
 function takeFrom(i){on.splice(i).forEach((p,n)=>{p.st='pull';p.landed=false;p.wait=n*.03;loose.push(p)});paint();wake()}
@@ -108,7 +112,7 @@ const axisParam=()=>{const o=axisPoint(0),d=axisPoint(1).sub(o),l=d.length();d.d
 const axisGap=()=>{const a=toPx(axisPoint(.74)),b=toPx(axisPoint(1.34)),dx=b.x-a.x,dy=b.y-a.y,t=clamp(((ptr.x-a.x)*dx+(ptr.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(ptr.x-a.x-dx*t,ptr.y-a.y-dy*t)};
 const capture=e=>{try{e.target.setPointerCapture(e.pointerId)}catch{}};
 const inHand=(e,p,more)=>{drag={kind:'plate',p,id:e.pointerId,t0:performance.now(),x0:ptr.x,y0:ptr.y,moved:0,...more};wake()};
-tray.forEach(t=>t.b.addEventListener('pointerdown',e=>{if(dead||drag||e.button)return;e.preventDefault();api.commit();settle();audio();aim(e);capture(e);
+tray.forEach(t=>t.b.addEventListener('pointerdown',e=>{if(dead||drag||e.button||t.b.disabled)return;e.preventDefault();api.commit();settle();audio();aim(e);capture(e);
  const p=spawn(t.w);fromTray(p,t);p.st='drag';loose.push(p);inHand(e,p,{free:true,depth:0})}));
 canvas.addEventListener('pointerdown',e=>{if(dead||drag||e.button)return;api.commit();settle();audio();aim(e);capture(e);
  const hit=ray.intersectObjects(on.filter(p=>p.landed).map(p=>p.g),true)[0],p=hit&&on.find(p=>p.g===hit.object.parent);
@@ -134,9 +138,9 @@ const tap=w=>{if(performance.now()-touched<900)return;settle();const no=refuse(w
 const qa=new T.Quaternion(),qb=new T.Quaternion(),qc=new T.Quaternion(),tmp=V(),tmp2=V(),tmp3=V(),eu=new T.Euler(),X=V(1,0,0);
 const axisPose=(x,roll,pos,q)=>{pos.copy(axisPoint(x));q.copy(stage.quaternion).multiply(qc.setFromAxisAngle(X,roll))};
 const ppm=d=>H/(2*d*Math.tan(cam.fov*Math.PI/360));
-function trayPose(t,dt,c){const r=t.b.getBoundingClientRect(),u=W/(c.width||W),px=(r.left-c.left+r.width/2)*u,py=(r.top-c.top)*u+41,d=1.15;
+function trayPose(t,dt,c){const r=t.b.getBoundingClientRect(),u=W/(c.width||W),px=(r.left-c.left+r.width/2)*u,py=(r.top-c.top)*u+(duo?31:37),d=1.15;
  tmp.set(px/W*2-1,1-py/H*2,.5).unproject(cam).sub(cam.position).normalize();const along=d/tmp.dot(cam.getWorldDirection(tmp3));
- t.g.position.copy(cam.position).addScaledVector(tmp,along);const rad=SPEC[t.w][0],want=(rad>.2?27:rad>.1?21:18)*VIEW.tray;t.pop=damp(t.pop,1,11,dt);
+ t.g.position.copy(cam.position).addScaledVector(tmp,along);t.g.visible=!t.b.disabled;const rad=SPEC[t.w][0],want=(rad>.2?27:rad>.1?21:18)*VIEW.tray;t.pop=damp(t.pop,1,11,dt);
  t.g.scale.setScalar(Math.max(.001,want/(rad*ppm(d))*t.pop));t.g.quaternion.copy(cam.quaternion).multiply(qa.setFromEuler(eu.set(.14,-Math.PI/2+.5,0,'XYZ')))}
 function land(p,v){if(!p.landed){p.landed=true;paint()}clank(p.w,v);joltV-=clamp(p.w*v*.0016,.01,.14)}
 function step(dt){
@@ -179,4 +183,4 @@ function size(){W=canvas.clientWidth;H=canvas.clientHeight;if(!W||!H)return;R.se
 new ResizeObserver(size).observe(canvas);
 new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){size();wake()}else{drag=null;if(loading||loose.length||on.some(p=>p.st!=='on'))place(goal?goal.split(',').map(Number):[])}}).observe(canvas);
 canvas.addEventListener('webglcontextlost',()=>{dead=true;api.lost()});
-return {phone,sync,tap,paint,wake,tick,on,loose,toPx:x=>toPx(axisPoint(x)),get goal(){return goal}}};
+return {phone,sync,tap,paint,wake,tick,recolor,on,loose,toPx:x=>toPx(axisPoint(x)),get goal(){return goal}}};

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ironmile prototype</title>
+<meta name="claude:search" content="Clickable phone prototype of a lifting and running app. Five tabs: Home asks how recovered you feel and shows readiness, Workout shows the week and routines, Feed has friends' posts, Coach suggests plan changes, You has streaks, weight and personal bests. Log a set by sliding plates onto a 3D bar or swiping dumbbells. Also a run on a hill map, a 3D exercise library with form review, a foldable layout, six color themes, light and dark.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="page">
+<nav aria-label="Screens">
+<div class="brand"><svg width="34" height="28" viewBox="0 0 100 80" aria-hidden="true"><g transform="matrix(1 0 -.35 1 14 0)"><rect x="5" y="34" width="90" height="12" rx="2"/><rect x="21" y="18" width="16" height="44" rx="2.8"/><rect x="42" y="7" width="16" height="66" rx="2.8"/><rect x="63" y="18" width="16" height="44" rx="2.8"/></g></svg>Ironmile</div>
+<div id="pick">
+<h2>Tabs</h2><button data-s="today">Home</button><button data-s="workout">Workout</button><button data-s="feed">Feed</button><button data-s="coach">Coach</button><button data-s="you">You</button>
+<h2>Working out</h2><button data-s="load">Log a set</button><button data-s="lift">Whole workout</button><button data-s="trail">Run</button><button data-s="form">Form</button><button data-s="library">Exercises</button><button data-s="review">Form review</button>
+<h2>More</h2><button data-s="streak">Streak</button><button data-s="prefs">Settings</button><button data-s="duo">iPhone Duo</button>
+</div>
+</nav>
+<main class="stage">
+<section class="study" id="s-today"><div class="scroller"><div class="phone" data-kind="today"></div></div></section>
+<section class="study" id="s-workout"><div class="scroller"><div class="phone" data-kind="workout"></div></div></section>
+<section class="study" id="s-load"><div class="scroller"><div class="phone" data-kind="load"></div></div></section>
+<section class="study" id="s-lift"><div class="scroller"><div class="phone" data-kind="lift"></div></div></section>
+<section class="study" id="s-form"><div class="scroller"><div class="phone" data-kind="form"></div></div></section>
+<section class="study" id="s-trail"><div class="scroller"><div class="phone" data-kind="trail"></div></div></section>
+<section class="study" id="s-feed"><div class="scroller"><div class="phone" data-kind="feed"></div></div></section>
+<section class="study" id="s-coach"><div class="scroller"><div class="phone" data-kind="coach"></div></div></section>
+<section class="study" id="s-you"><div class="scroller"><div class="phone" data-kind="you"></div></div></section>
+<section class="study" id="s-streak"><div class="scroller"><div class="phone" data-kind="streak"></div></div></section>
+<section class="study" id="s-prefs"><div class="scroller"><div class="phone" data-kind="prefs"></div></div></section>
+<section class="study" id="s-lab"><div class="scroller"><div class="phone" data-kind="lab"></div></div></section>
+<section class="study wide" id="s-duo"><div class="scroller wideview"><div class="snap"><i></i><i></i><div class="phone duo" data-kind="duo"></div></div></div><div style="text-align:center"><div class="seg halves" role="group" aria-label="Side of the open phone"><button data-half="0">Left half</button><button data-half="1">Right half</button></div></div></section>
+</main>
+<aside class="about">
+<div data-about aria-live="polite"></div>
+<div class="seg" role="group" aria-label="Appearance"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="system">System</button></div>
+<small>People, workouts and body numbers are made up. The weights are stand-ins until the Blender models are done. <a href="form.html">See the form math</a></small>
+</aside>
+</div>
+<script src="bar-pictures.js"></script>
+<script src="pictures.js"></script>
+<script src="themes.js"></script>
+<script src="three.min.js"></script>
+<script src="bar3d.js"></script>
+<script src="app.js"></script>
+<script src="you.js"></script>
+<script>boot()</script>
+</body>
+</html>
