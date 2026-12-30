@@ -44,6 +44,14 @@ Every screen must work on the folded and unfolded iPhone Duo, and keep working w
 
 Docs: https://developer.apple.com/videos/play/tech-talks/111461/ and https://expo.dev/changelog/sdk-58
 
+## Design prototypes
+
+Design references live in `design/prototypes/`. Read `design/prototypes/README.md` first.
+
+- The "Ironmile design log" page in Craft is the source for decisions. If a prototype disagrees with it, go by Craft.
+- These are references only. Never import or bundle them into the app.
+- Titanium × Ember is the official look. Take colors from `design/prototypes/titanium-ember`.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
