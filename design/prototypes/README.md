@@ -17,7 +17,7 @@ Clickable web pages and sketches that explore how Ironmile could look and work. 
 | --- | --- | --- | --- |
 | [titanium-ember](titanium-ember/index.html) | The official look on the Today, Training, Community and Duo views, in light and dark. Copy colors from here. This is the file from Dec 30, 2026, 1:12 AM Pacific. A newer one may exist. | Dec 30, 2026 | Current |
 | [rack-icon](rack-icon) | The Rack symbol in Ember red, black and white, as SVG and PNG. An icon study Tanner liked on Dec 30. The final logo is still open. | Dec 30, 2026 | Current colors, logo not final |
-| [today-studies](today-studies/index.html) | Home and Workout tabs, the week plan, a full lift, setting the weight on a 3D bar, form, a run, and iPhone Duo. The best reference for how lifting and logging behave. This is the version from Dec 29, 2026, 8:33 PM Pacific. A newer one may exist. | Dec 29, 2026 | Superseded: older blue |
+| [today-studies](today-studies/index.html) | Home and Workout tabs, the week plan, a full lift, setting the weight on a 3D bar, form, a run, and iPhone Duo. A good reference for the week plan, the set list and logging. Don't copy how it adds weight to the bar: Tanner said on Dec 30 that part is wrong. Use 3d-kit for that. This is the version from Dec 29, 2026, 8:33 PM Pacific. A newer one may exist. | Dec 29, 2026 | Superseded: older blue |
 | [streak-studies](streak-studies/index.html) | The You tab with a streak card that opens Map, Bar, Climb and Balance. `first-version` holds the earlier five-screen version. | Dec 29, 2026 | Superseded: older blue |
 
 ## Earlier explorations
@@ -33,7 +33,7 @@ Useful for one idea each. Later decisions replaced parts of them.
 | [design-systems](design-systems/index.html) | Five looks in light and dark. Platform was picked as the layout reference. | Dec 24, 2026 | Superseded |
 | [color-studies](color-studies/index.html) | Six color themes side by side: Ember, Volt, Spruce, Mulberry, Titanium and Platform. Its orange Ember was replaced by Titanium × Ember. The other five themes are still planned. | Dec 30, 2026 | Ember superseded, other five planned |
 | [logo-studies](logo-studies) | Six symbols (Original, Rack, Flex, Split, Chalk and Kick), alone and with the name in four letterings, as SVG. The final logo is still open. | Dec 30, 2026 | Study |
-| [3d-kit](3d-kit/index.html) | Loading and unloading plates, dumbbells and kettlebells, and a pretend bar scan. | Dec 22, 2026 | Superseded |
+| [3d-kit](3d-kit/index.html) | Loading and unloading plates, dumbbells and kettlebells, and a pretend bar scan. Tanner named this the correct way to add weight (Dec 30). | Dec 22, 2026 | Interaction current, colors superseded |
 | design-directions (not in this folder) | Ten directions, five blends and three weight logging designs. The page could not be opened when these copies were made, so there is no copy here. | Dec 21, 2026 | Superseded |
 
 ## Early sketches
@@ -54,7 +54,7 @@ Rough first ideas in [early-sketches](early-sketches), made Dec 11 to 15, 2026, 
 
 - The 3D human comes from MakeHuman, which releases its models under CC0.
 - The plates, bar and hill map are renders made for Ironmile.
-- The large numbers use Archivo, under the SIL Open Font License.
+- The large numbers use Archivo, under the SIL Open Font License. The license text is in [OFL.txt](OFL.txt).
 - The exercise names searched in `form-lab` came from an outside list. Its source and license are not confirmed yet, so check them before using the list in the app.
 
 These are copies of the original pages. One link was changed: in `design-systems`, the 3D bar buttons now open `../3d-kit/index.html` instead of a private page. When a prototype changes, replace its folder and update its row here.
