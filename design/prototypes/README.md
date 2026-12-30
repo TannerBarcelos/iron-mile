@@ -16,6 +16,16 @@ A short copy of the design decisions this prototype shows, as of Dec 30, 2026.
 - **Reordering:** you can reorder exercises in a lift and in a routine.
 - **Likes:** liking a post adds a 10 lb plate to its bar.
 
+## The look
+
+The app should feel like a native iPhone app first, with our own touches on top. The exact sizes below are suggestions.
+
+- **Type:** the phone's own font at Apple's text sizes. Weights, reps and headline numbers use Archivo 700. The heavier Archivo 900 is only for the lettering on the plates.
+- **Spacing:** one left edge, 16 points in. Cards sit 8 apart and sections 24 apart. Rows are about 60 tall and main buttons 50.
+- **3D:** only where you load plates or check your form, plus one small bar on Home.
+- **Glass:** only on things that float, such as the tab bar, round buttons and menus.
+- **Words over symbols:** buttons say what they do, so anyone can use the app.
+
 ## Open it
 
 Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing to build. Every screen has its own link, such as `index.html#load`.
@@ -39,6 +49,7 @@ Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing t
 | `themes.js` | Every color, for all six themes in light and dark. It also recolors the pictures. **Take colors from here.** |
 | `app.js`, `app.css` | The screens and how they behave |
 | `bar3d.js` | The 3D bar you load by dragging plates |
+| `bar-graphite.js` | Renders of the bar with graphite 45s, used by the default theme |
 | `you.js` | The streak card and the four streak views. The streak rules are near the top |
 | `form.html` | The 3D human, the exercise library and form review. Open it by itself to see the math |
 | `pictures.js`, `bar-pictures.js` | Renders of the plates, bar, dumbbells, kettlebells, lifter and hill map |
@@ -54,6 +65,6 @@ Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing t
 
 - The 3D human comes from MakeHuman, which releases its models under CC0.
 - The plates, bar and hill map are renders made for Ironmile.
-- The large numbers use Archivo, under the SIL Open Font License. The license text is in [OFL.txt](OFL.txt).
+- The weights and other large numbers use Archivo, under the SIL Open Font License. The license text is in [OFL.txt](OFL.txt).
 - three.js 0.160.0 is under the MIT License. See [THREE-LICENSE.txt](ironmile/THREE-LICENSE.txt).
 - The longer exercise list in the library comes from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is in the public domain (Unlicense).

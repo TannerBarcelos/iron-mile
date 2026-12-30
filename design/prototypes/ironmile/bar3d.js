@@ -4,7 +4,7 @@ window.makeBar=(phone,api)=>{
 const T=window.THREE,canvas=phone.querySelector('[data-bar3]'),numEl=phone.querySelector('[data-weight]');
 if(!T||!canvas)return null;
 let R;try{R=new T.WebGLRenderer({canvas,alpha:true,antialias:true})}catch{return null}
-const duo=phone.matches('.duo'),VIEW=duo?{dist:3.4,x:37,y:-52,tray:.74,ty:27}:{dist:3.15,x:0,y:-22,tray:.8,ty:29}; // the bar sits a little above the middle, over the tray
+const duo=phone.matches('.duo'),VIEW=duo?{dist:3.9,x:37,y:-46,tray:.74,ty:27}:{dist:4.3,x:0,y:-34,tray:.8,ty:29}; // the bar sits a little above the middle, over the tray
 const calm=()=>api.calm();
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -152,7 +152,8 @@ function step(dt){
  if(drag&&drag.kind==='plate'){const p=drag.p,xp=axisParam();
   if(!drag.free){p.x=Math.max(home(p),xp-drag.off);p.v=0;
    if(p.x>S1+p.th/2+.03){takeFrom(on.indexOf(p));loose.splice(loose.indexOf(p),1);p.st='drag';loose.push(p);drag.free=true;drag.lock=true;drag.fresh=false;tick();changed()}}
-  else{const gap=axisGap(),was=drag.lock;drag.lock=!refuse(p.w)&&(was?gap<96&&xp<1.5:gap<52&&drag.moved>9);
+  else{const gap=axisGap(),was=drag.lock;const pulled=drag.fresh===false,out=pulled&&xp-drag.off>S1+p.th/2+(was?.06:.02); // a plate you pulled past the end is off, until you bring it back
+   drag.lock=!refuse(p.w)&&!out&&(was?gap<96&&xp<1.5:gap<52&&drag.moved>9);
    if(drag.lock){const min=S0+used()+p.th/2,x=clamp(xp,min,1.36);if(!was){p.x=Math.max(x,1.16);tick()}p.x=damp(p.x,x,26,dt);if(p.x<min+.002&&!drag.hit){drag.hit=true;clank(p.w,1);joltV-=.05}if(p.x>min+.03)drag.hit=false}
    p.k=damp(p.k,drag.lock?1:0,17,dt);drag.depth=damp(drag.depth,1,9,dt);const dir=ray.ray.direction,look=cam.getWorldDirection(tmp),tip=axisPoint(1.2).sub(cam.position).dot(look),d=lerp(1.15,tip*.9,drag.depth);
    p.pos.copy(cam.position).addScaledVector(dir,d/dir.dot(look));p.s=lerp(p.s0,1,drag.depth)}}
