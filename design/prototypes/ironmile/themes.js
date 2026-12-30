@@ -27,8 +27,10 @@ function applyLook(root){
  const t=THEMES[look.theme],d=look.dark,[bg,ink,sub,floor,mat,link,btn,on,route]=(d?t.dark:t.light).split(' ').map(c=>'#'+c);
  const lift='#'+t.lift[+d],run='#'+t.run[+d];
  const v={bg,ink,sub,floor,mat,link,btn,on,route,
-  glass:d?mat+'c7':'#ffffffa8',line:d?'#ffffff32':'#ffffffde',hair:ink+(d?'24':'17'),sel:d?blend(mat,ink,.2):'#ffffff',menu:d?blend(mat,ink,.06)+'f2':'#fffffff2',
-  page:blend(bg,mat,d?.45:.55),ring:blend(sub,bg,.3),
+  glass:d?blend(mat,ink,.07)+'b8':'#ffffffb3',line:d?'#ffffff3d':'#ffffff',rim:d?'#00000080':'#0000001f',hair:ink+(d?'24':'17'),sel:d?blend(mat,ink,.2):'#ffffff',menu:d?blend(mat,ink,.06)+'f2':'#fffffff2',
+  page:blend(bg,mat,d?.45:.3),
+  // panel is the matte wall behind a workout, group is a lit surface on it, ok means done
+  glow:blend(btn,'#ffb070',.55),panel:d?bg:blend(mat,bg,.45),group:d?mat:blend('#ffffff',bg,.2),outline:ink+(d?'52':'54'),ok:d?'#8ad6a6':'#1b7148',ring:blend(sub,bg,.3),
   l1:blend(lift,bg,.6),l2:lift,l3:blend(lift,ink,.45),r1:blend(run,bg,.6),r2:run,r3:blend(run,d?'#ffffff':'#000000',.38),
   m1:blend(sub,bg,.62),m2:blend(sub,bg,.36),snow:d?blend(ink,bg,.08):'#ffffff',
   model:t.terrain?'saturate(.22) contrast(1.06)':'none',terrain:t.terrain?`saturate(${t.terrain[0]}) hue-rotate(${t.terrain[1]}deg) brightness(${d?.68:1})`:d?'brightness(.55) saturate(.8)':'none'};
@@ -54,6 +56,6 @@ function tint(p,s){const c=document.createElement('canvas');c.width=p.width;c.he
 // A picture on the page is a canvas that names what it shows: <canvas data-art="w225">.
 const art=(k,cls='',more='')=>`<canvas class="art ${cls}" data-art="${k}" ${more}></canvas>`;
 async function paintArt(c){const k=c.dataset.art,s=plateRamp(),tag=k+'/'+s;if(!k||c.want===tag)return;c.want=tag;
- let t=tinted.get(tag);if(!t){const p=await loadPic(k);t=tinted.get(tag)||tint(p,s);tinted.set(tag,t);if(tinted.size>40)tinted.delete(tinted.keys().next().value)}
- if(c.want!==tag)return;c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0);c.dataset.ready=''}
+ let t=tinted.get(tag);if(!t){const real=s===GRAPHITE&&IMAGES[k+'-4'],p=await loadPic(real?k+'-4':k);t=tinted.get(tag)||tint(p,real?'':s);tinted.set(tag,t);if(tinted.size>40)tinted.delete(tinted.keys().next().value)}
+ if(c.want!==tag)return;c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0);c.dataset.ready='';c.toggleAttribute('data-low',k[0]=='w'&&!(s===GRAPHITE&&IMAGES[k+'-4']))}
 const paintAll=(root=document)=>root.querySelectorAll('canvas[data-art]').forEach(paintArt);

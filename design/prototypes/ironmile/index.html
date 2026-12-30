@@ -8,10 +8,12 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--btn) 72%,var(--glow))"/><stop offset=".6" style="stop-color:var(--btn)"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--link);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--link);stop-opacity:0"/></linearGradient></defs></svg>
 <div class="page">
+<header class="mast"><div class="brand"><svg width="34" height="28" viewBox="0 0 100 80" aria-hidden="true"><g transform="matrix(1 0 -.35 1 14 0)"><rect x="5" y="34" width="90" height="12" rx="2"/><rect x="21" y="18" width="16" height="44" rx="2.8"/><rect x="42" y="7" width="16" height="66" rx="2.8"/><rect x="63" y="18" width="16" height="44" rx="2.8"/></g></svg>Ironmile</div><span data-lookname>Titanium × Ember</span><div class="seg" role="group" aria-label="Appearance"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="system">System</button></div></header>
 <nav aria-label="Screens">
-<div class="brand"><svg width="34" height="28" viewBox="0 0 100 80" aria-hidden="true"><g transform="matrix(1 0 -.35 1 14 0)"><rect x="5" y="34" width="90" height="12" rx="2"/><rect x="21" y="18" width="16" height="44" rx="2.8"/><rect x="42" y="7" width="16" height="66" rx="2.8"/><rect x="63" y="18" width="16" height="44" rx="2.8"/></g></svg>Ironmile</div>
 <div id="pick">
+<button data-s="all">All screens</button>
 <h2>Tabs</h2><button data-s="today">Home</button><button data-s="workout">Workout</button><button data-s="feed">Feed</button><button data-s="coach">Coach</button><button data-s="you">You</button>
 <h2>Working out</h2><button data-s="load">Log a set</button><button data-s="lift">Whole workout</button><button data-s="trail">Run</button><button data-s="form">Form</button><button data-s="library">Exercises</button><button data-s="review">Form review</button>
 <h2>More</h2><button data-s="streak">Streak</button><button data-s="prefs">Settings</button><button data-s="duo">iPhone Duo</button>
@@ -34,11 +36,12 @@
 </main>
 <aside class="about">
 <div data-about aria-live="polite"></div>
-<div class="seg" role="group" aria-label="Appearance"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="system">System</button></div>
+<button class="redp" data-do="altplates" role="switch"><span class="flip"></span><b></b></button>
 <small>People, workouts and body numbers are made up. The weights are stand-ins until the Blender models are done. <a href="form.html">See the form math</a></small>
 </aside>
 </div>
 <script src="bar-pictures.js"></script>
+<script src="bar-graphite.js"></script>
 <script src="pictures.js"></script>
 <script src="themes.js"></script>
 <script src="three.min.js"></script>

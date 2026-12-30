@@ -4,7 +4,7 @@ window.makeBar=(phone,api)=>{
 const T=window.THREE,canvas=phone.querySelector('[data-bar3]'),numEl=phone.querySelector('[data-weight]');
 if(!T||!canvas)return null;
 let R;try{R=new T.WebGLRenderer({canvas,alpha:true,antialias:true})}catch{return null}
-const duo=phone.matches('.duo'),VIEW=duo?{dist:3.5,x:37,y:-34,tray:.8}:{dist:3.3,x:0,y:-16,tray:.94}; // the bar sits a little above the middle, over the tray
+const duo=phone.matches('.duo'),VIEW=duo?{dist:3.4,x:37,y:-52,tray:.74,ty:27}:{dist:3.15,x:0,y:-22,tray:.8,ty:29}; // the bar sits a little above the middle, over the tray
 const calm=()=>api.calm();
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -18,7 +18,7 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,.46,.1,40);
  const g=new T.PMREMGenerator(R);scene.environment=g.fromScene(s,.03).texture}
 const sun=new T.DirectionalLight(0xffffff,1.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;sun.shadow.bias=-.0004;sun.shadow.normalBias=.004;
 Object.assign(sun.shadow.camera,{left:-1.9,right:1.9,top:1.9,bottom:-1.9,near:.5,far:9});sun.position.set(-1.5,4.4,2.3);sun.target.position.set(0,0,-.2);scene.add(sun,sun.target);
-const floor=new T.Mesh(new T.PlaneGeometry(40,20),new T.ShadowMaterial({opacity:.24}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const floor=new T.Mesh(new T.PlaneGeometry(40,20),new T.ShadowMaterial({opacity:.24}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;
 
 /* materials */
 const mat=(color,roughness,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,envMapIntensity:.95,...o});
@@ -54,7 +54,7 @@ function plateParts(w){
 function plateMesh(w,sh=true){const p=plateParts(w),g=new T.Group(),add=(geo,m,s)=>{const x=new T.Mesh(geo,m);x.castShadow=x.receiveShadow=s;g.add(x)};
  add(p.body,p.m,sh);p.faces.forEach(f=>add(f,p.fm,false));if(p.insert)add(p.insert,steel,false);return g}
 
-/* the barbell and its stand */
+/* the barbell. It floats, and app.css draws the soft shadow under it. */
 const S0=.685,S1=1.1,REST=.262,LIM=.372;
 const stage=new T.Group();scene.add(stage);const barG=new T.Group();stage.add(barG);
 const mesh=(geo,m,parent)=>{const x=new T.Mesh(geo,m);x.castShadow=x.receiveShadow=true;parent.add(x);return x};
@@ -62,7 +62,6 @@ const cyl=(r,l,seg=40)=>new T.CylinderGeometry(r,r,l,seg,1).rotateZ(-Math.PI/2);
 mesh(cyl(.0142,1.34,24),gripM,barG);
 [1,-1].forEach(s=>{const g=new T.Group();g.position.x=s*S0;barG.add(g);const put=(geo,m,x)=>mesh(geo,m,g).position.set(s*x,0,0);
  put(cyl(.0375,.026),chrome,-.013);put(cyl(.030,.012),steel,-.032);put(cyl(.0249,.413),chrome,.2065);put(cyl(.0225,.004),black,.4148);put(cyl(.008,.005),steel,.4165)});
-[1,-1].forEach(s=>{const g=new T.Group();g.position.x=s*.5;stage.add(g);mesh(new T.BoxGeometry(.05,.02,.3),black,g).position.y=.01;mesh(new T.BoxGeometry(.045,.225,.05),black,g).position.y=.125;[1,-1].forEach(k=>mesh(new T.BoxGeometry(.045,.04,.012),black,g).position.set(0,.25,k*.022))});
 
 /* sound: rubber plates thud with a little steel ring */
 let ac,noise;
@@ -138,9 +137,9 @@ const tap=w=>{if(performance.now()-touched<900)return;settle();const no=refuse(w
 const qa=new T.Quaternion(),qb=new T.Quaternion(),qc=new T.Quaternion(),tmp=V(),tmp2=V(),tmp3=V(),eu=new T.Euler(),X=V(1,0,0);
 const axisPose=(x,roll,pos,q)=>{pos.copy(axisPoint(x));q.copy(stage.quaternion).multiply(qc.setFromAxisAngle(X,roll))};
 const ppm=d=>H/(2*d*Math.tan(cam.fov*Math.PI/360));
-function trayPose(t,dt,c){const r=t.b.getBoundingClientRect(),u=W/(c.width||W),px=(r.left-c.left+r.width/2)*u,py=(r.top-c.top)*u+(duo?31:37),d=1.15;
+function trayPose(t,dt,c){const r=t.b.getBoundingClientRect(),u=W/(c.width||W),px=(r.left-c.left+r.width/2)*u,py=(r.top-c.top)*u+VIEW.ty,d=1.15;
  tmp.set(px/W*2-1,1-py/H*2,.5).unproject(cam).sub(cam.position).normalize();const along=d/tmp.dot(cam.getWorldDirection(tmp3));
- t.g.position.copy(cam.position).addScaledVector(tmp,along);t.g.visible=!t.b.disabled;const rad=SPEC[t.w][0],want=(rad>.2?27:rad>.1?21:18)*VIEW.tray;t.pop=damp(t.pop,1,11,dt);
+ t.g.position.copy(cam.position).addScaledVector(tmp,along);t.g.visible=!t.b.disabled&&r.width>0;const rad=SPEC[t.w][0],want=(rad>.2?27:rad>.1?21:18)*VIEW.tray;t.pop=damp(t.pop,1,11,dt);
  t.g.scale.setScalar(Math.max(.001,want/(rad*ppm(d))*t.pop));t.g.quaternion.copy(cam.quaternion).multiply(qa.setFromEuler(eu.set(.14,-Math.PI/2+.5,0,'XYZ')))}
 function land(p,v){if(!p.landed){p.landed=true;paint()}clank(p.w,v);joltV-=clamp(p.w*v*.0016,.01,.14)}
 function step(dt){
@@ -176,7 +175,7 @@ function frame(now){raf=0;if(dead||!seen||!W)return;
  if(note&&now>noteT){note='';paint()}
  if(drag||loading||note||loose.length||on.some(p=>p.st!=='on')||shown!==total())awake=now+1600;
  const dt=clamp((now-last)/1000,.001,.05),n=Math.ceil(dt/.009);last=now;for(let i=0;i<n;i++)step(dt/n);
- writeNum();floor.material.opacity=api.dark()?.5:.24;R.render(scene,cam);
+ writeNum();R.render(scene,cam);
  if(now<awake)raf=requestAnimationFrame(frame)}
 function wake(){const now=performance.now();awake=now+1600;if(seen&&!raf&&!dead){last=now;raf=requestAnimationFrame(frame)}}
 function size(){W=canvas.clientWidth;H=canvas.clientHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=clamp(30*Math.max(1,.46/cam.aspect),28,40);cam.setViewOffset(W,H,-VIEW.x,-VIEW.y,W,H);wake()}

@@ -54,7 +54,7 @@ const last=hist[LAST];
 let since=LAST;while(since>0&&hist[since-1].s!='missed')since--;
 const doneNow=done(52,days),needNow=needed(52,days);
 const swap=(where,cls='')=>`<button class="swap ${cls}" data-y-menu aria-haspopup="menu" aria-expanded="false" aria-label="Change the streak view">${icon('filter',24,'',1.3)}</button><div class="menu glass ${where}" role="menu" aria-label="Streak view" hidden>${Object.entries(VIEWS).map(([k,v])=>`<button role="menuitemradio" data-y-view="${k}"><span>${icon('ok',18)}</span>${v[0]}</button>`).join('')}</div>`;
-const card=`<div class="streak"><button class="open" data-y-open aria-label="Streak, ${last.row} weeks in a row. Open"></button><div class="face" data-y-facebox></div><h3>Streak${icon('next',15)}</h3><b>${last.row}</b><span class="un">weeks in a row</span><small>${plural(needNow-doneNow,'session')} to go</small>${swap('oncard')}</div>`;
+const card=`<div class="streak"><button class="open" data-y-open aria-label="Streak, ${last.row} weeks in a row. Open"></button><div class="face" data-y-facebox></div><h3>Training streak${icon('next',13)}</h3><b>${last.row}</b><span class="un">weeks in a row</span><small>${plural(needNow-doneNow,'session')} to go</small>${swap('oncard')}</div>`;
 const streak=`<div class="floor"></div>
 <div class="v" data-y-v="map"><div class="intro"><p class="kick">Since ${fmt(since*7,{month:'long',day:'numeric'})}</p><h2>Weeks in a row</h2><div class="num tight"><b>${last.row}</b></div></div><div class="when"><h3 data-y-when aria-live="polite"></h3><button class="yr" data-y-year></button><button data-y-shift="-1" aria-label="Month before">${icon('prev')}</button><button data-y-shift="1" aria-label="Month after">${icon('next')}</button></div><div data-y-grid tabindex="0" role="group" aria-label="Training days. Use the arrow keys to move."></div><p class="note" style="top:700px" data-y-dayinfo aria-live="polite"></p><div class="key" data-y-key></div></div>
 <div class="v" data-y-v="bar"><div class="intro"><p class="kick" data-y-wk></p><h2>On the bar</h2><div class="num tight"><b data-y-built></b><span>lb</span></div></div>${art('w45','plate','data-y-plate')}<div class="row scrub glass"><button class="play" data-y-play="bar"></button><div><p data-y-row></p><small data-y-wkinfo aria-live="polite"></small><input type="range" id="week" data-y-week min="0" max="${LAST}" aria-label="Week of the year"></div></div><p class="note" style="top:752px">Miss a week and only 5 lb comes off.</p></div>
@@ -67,7 +67,7 @@ const set=(s,v)=>{const e=$(s);v=''+v;if(e.textContent!==v)e.textContent=v};
 function monthDays(y,m){return [Math.round((Date.UTC(y,m,1)-START)/DAY),new Date(Date.UTC(y,m+1,0)).getUTCDate()]}
 function drawFace(){
  const v=state.view,b=$('[data-y-facebox]');let h='';
- if(v=='bar')h=art('w'+last.lb);
+ if(v=='bar')h=art('w'+last.lb)+`<div class="heat">${days.slice(TODAY-27,TODAY+1).map(d=>'lrb'.includes(d.k)?`<i style="opacity:${[.3,.3,.6,1][d.e||1]}"></i>`:'<i class="none"></i>').join('')}</div>`; // the last four weeks, brighter for harder days
  if(v=='map'){for(let i=48*7;i<53*7;i++)h+=`<i class="d ${cls(days[i])}"></i>`;h=`<div class="wk">${h}</div>`}
  if(v=='climb')h=`<svg class="peakart" viewBox="0 0 390 400">${peakArt(hikeFeet(LAST,'streak'),false)}</svg>`;
  if(v=='balance')h=`<svg class="bars" viewBox="0 0 146 132">${mirror(LAST-6,LAST,146,132,-1,63/205)}</svg>`;
