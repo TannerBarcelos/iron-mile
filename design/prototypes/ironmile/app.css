@@ -282,7 +282,7 @@ input[type=range]::-moz-range-thumb{border:0;width:38px;height:24px;border-radiu
 .trace dl{display:flex;margin:0}
 .trace dl div{flex:1}
 .trace dt{font-size:13px;color:var(--sub);font-weight:500}
-.trace dd{margin:1px 0 0;font-size:20px;line-height:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.trace dd{margin:1px 0 0;font:700 20px/25px var(--num);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 .profile{position:relative;flex:1;margin-top:8px;border-radius:8px}
 .profile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .profile input{position:absolute;inset:0;height:100%;opacity:0}

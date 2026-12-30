@@ -26,6 +26,13 @@ The app should feel like a native iPhone app first, with our own touches on top.
 - **Glass:** only on things that float, such as the tab bar, round buttons and menus.
 - **Words over symbols:** buttons say what they do, so anyone can use the app.
 
+## See it
+
+![Home, logging a set and a run, in dark](screens/today-dark.jpg)
+![The week, a form preview and the whole workout, in light](screens/workout-form-set.jpg)
+
+The design doc in Craft shows the pictures in [screens](screens) too, so replace them when the look changes.
+
 ## Open it
 
 Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing to build. Every screen has its own link, such as `index.html#load`.
