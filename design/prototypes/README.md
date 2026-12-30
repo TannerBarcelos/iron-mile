@@ -14,6 +14,8 @@ A short copy of the design decisions this prototype shows, as of Dec 30, 2026.
 - **Equipment:** the exercise decides whether you see the bar and plates, dumbbells or kettlebells. There is no equipment switcher.
 - **Home:** it asks how recovered you feel before it shows the readiness score.
 - **Reordering:** you can reorder exercises in a lift and in a routine.
+- **Timers:** a lift has a workout timer and a rest timer. The set itself isn't timed.
+- **New top weight:** an alert when you lift more than ever before on an exercise. More reps don't count.
 - **Likes:** liking a post adds a 10 lb plate to its bar.
 
 ## The look
@@ -57,13 +59,15 @@ Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing t
 | `app.js`, `app.css` | The screens and how they behave |
 | `bar3d.js` | The 3D bar you load by dragging plates |
 | `bar-graphite.js` | Renders of the bar with graphite 45s, used by the default theme |
+| `timers.js`, `timers.css` | The workout timer, rest mode and the new top weight screen, with its falling plates |
 | `you.js` | The streak card and the four streak views. The streak rules are near the top |
 | `form.html` | The 3D human, the exercise library and form review. Open it by itself to see the math |
 | `pictures.js`, `bar-pictures.js` | Renders of the plates, bar, dumbbells, kettlebells, lifter and hill map |
 
 ## Good to know
 
-- The workout timer and the new top weight alert are decided but not in the prototype yet. The rest timer is, set to 90 seconds as a suggestion.
+- After each set, rest mode takes over: a countdown, buttons to add or take off 15 seconds, and Skip rest. You can't log the next set until the rest ends. The 90 seconds is a suggestion.
+- To see the new top weight screen, log a front squat above 155 lb. The past bests and the "that's like lifting" weights are rough examples, not looked up.
 - People, workouts, body numbers and routes are made up. The bar scan and the Coach chat are pretend. The weights are stand-ins until the Blender models are done.
 - Liquid Glass here is a web imitation. The app should use the phone's own controls.
 - Change this prototype in place. Don't add a second one beside it. Earlier designs are in the git history: the five separate pages at commit `355ffd1`, and the 3D kit and logo studies at `ce3a71d`.
