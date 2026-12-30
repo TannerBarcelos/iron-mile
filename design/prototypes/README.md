@@ -2,7 +2,7 @@
 
 One clickable web page that shows how Ironmile should look and work today. It is a design reference. None of this is app code, and nothing in the app should import it.
 
-**Decisions live in Craft, not here.** Read the "Ironmile design log" page first (Craft page id `42d50087-a0a0-7d8d-4810-1155166376f3`). It says what is decided, what is good for now and what is still open. Colors, type and theme rules are on "Ironmile design language and UI framework" (`0a1071ce-68b5-e24f-c420-10c48b5b7484`). If the prototype and Craft disagree, go by Craft.
+**Decisions live in Craft, not here.** Read the "Ironmile decision log" page first (Craft page id `42d50087-a0a0-7d8d-4810-1155166376f3`). It says what is decided, what is good for now and what is still open. Colors, type and theme rules are in the "Ironmile design doc" (`0a1071ce-68b5-e24f-c420-10c48b5b7484`). If the prototype and Craft disagree, go by Craft.
 
 ## Decided
 
@@ -45,6 +45,7 @@ Open [ironmile/index.html](ironmile/index.html) in a browser. There is nothing t
 
 ## Good to know
 
+- The workout timer and the new top weight alert are decided but not in the prototype yet. The rest timer is, set to 90 seconds as a suggestion.
 - People, workouts, body numbers and routes are made up. The bar scan and the Coach chat are pretend. The weights are stand-ins until the Blender models are done.
 - Liquid Glass here is a web imitation. The app should use the phone's own controls.
 - Change this prototype in place. Don't add a second one beside it. Earlier designs are in the git history: the five separate pages at commit `355ffd1`, and the 3D kit and logo studies at `ce3a71d`.

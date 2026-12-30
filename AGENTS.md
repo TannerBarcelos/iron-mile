@@ -48,7 +48,7 @@ Docs: https://developer.apple.com/videos/play/tech-talks/111461/ and https://exp
 
 Design references live in `design/prototypes/`. Read `design/prototypes/README.md` first.
 
-- The "Ironmile design log" page in Craft is the source for decisions. If a prototype disagrees with it, go by Craft.
+- The "Ironmile decision log" page in Craft is the source for decisions. If a prototype disagrees with it, go by Craft.
 - These are references only. Never import or bundle them into the app.
 - There is one prototype, `design/prototypes/ironmile`. Change it in place instead of adding another beside it.
 - Titanium × Ember is the official look. Take colors from `design/prototypes/ironmile/themes.js`.
