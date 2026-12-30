@@ -24,6 +24,7 @@ upper:{name:'Upper body',ex:[['bench',4],['row',3],['press',3],['pulldown',3],['
 full:{name:'Full body',ex:[['backsquat',3],['bench',3],['row',3],['lunge',3]]}};
 const WEEK=[['upper',null],[null,'easy'],[null,null],['full',null],[null,'easy'],['upper',null],[null,null]].map(([lift,run])=>({lift,run}));WEEK[TODAY]={lift:'lower',run:'ridge'};
 const state={kit:false,wall:false,feel:null,until:0,undoSet:null,sound:true,own:[45,35,25,10,5,2.5],alt:false,look:'ember',likes:[false,false],plan:null,chat:[],lab:{page:'lib',k:'deadlift'},weight:225,reps:5,frame:13,going:false,cur:0,routines:ROUTINES,weeks:[WEEK,[null,null,null,null,null,null,null]],work:{k:'lower',at:0,ex:ROUTINES.lower.ex.map(e=>newEx(...e))},finished:[],made:0,mile:52,run:'idle',theme:'system',study:'today'};
+Object.assign(state,{began:0,told:{}}); // timers.js: when the workout started, and the top weights it already told you about
 try{state.theme=localStorage.getItem('ironmile-theme')||'system';state.look=localStorage.getItem('ironmile-look')||'ember'}catch{}
 if(!THEMES[state.look])state.look='ember';
 const P={prev:'M15 5l-7 7 7 7',filter:'M4 7.500h16M7.500 12.500h9M10.500 17.500h3',ok:'M5 12.500l4.500 4.500L19 7.500',
@@ -152,13 +153,13 @@ const count=()=>sets().filter(l=>l[2]).length;
 const now=()=>sets().findIndex(l=>!l[2]); // the first set not logged yet, -1 when all are
 const active=()=>now()<0?sets().length-1:now();
 // Logging fills the next set with what you just did, unless you already changed it. Then the rest timer starts.
-function logSet(i){if(!ex())return;const l=sets()[i],e=ex();l[2]=true;state.going=true;state.undoSet={id:e.id,i};state.until=Date.now()+90000;buzz(14);
+function logSet(i){if(!ex()||Timers.locked())return;const l=sets()[i],e=ex();l[2]=true;state.going=true;state.undoSet={id:e.id,i};state.until=Date.now()+90000;buzz(14);
  const n=sets()[i+1];if(n&&!n[2]&&!n[4]){[n[0],n[1]]=l;n[3]=l[3]}
  if(now()<0){const n=nextEx(),was=LIB[e.id][0];if(n>=0){show(n);toast(phoneOn(),`${was} done. Next, ${LIB[ex().id][0]}.`)}else state.until=0}
  pick(active())}
 const phoneOn=()=>$(`#s-${state.study} .phone`);
 // Sample numbers from the last time you did this lift.
-const last=(id,i)=>id=='deadlift'?[[215,5],[215,5],[215,5],[215,5],[215,4]][i]:i<LIB[id][4]?[rackFor(id)?BELLS[rackFor(id)][Math.max(0,BELLS[rackFor(id)].indexOf(LIB[id][2])-1)]:LIB[id][2]-5,LIB[id][3]]:null;
+const last=(id,i)=>!Timers.knows(id)?null:id=='deadlift'?[[215,5],[215,5],[215,5],[215,5],[215,4]][i]:i<LIB[id][4]?[rackFor(id)?BELLS[rackFor(id)][Math.max(0,BELLS[rackFor(id)].indexOf(LIB[id][2])-1)]:LIB[id][2]-5,LIB[id][3]]:null;
 const row=i=>{const id=ex().id,l=last(id,i),eq=LIB[id][1];return `<div class="set" data-row="${i}"><button class="last" data-last="${i}"${l?` aria-label="Set ${i+1}. Last time ${l[0]} pounds for ${l[1]}. Copy it"`:' disabled'}><b>Set ${i+1}</b>${l?l.join(' × '):'New'}</button><input class="lb" id="set-${i}-weight" data-field="weight" data-k="${i}" inputmode="decimal" autocomplete="off" aria-label="Set ${i+1} weight in pounds">${eq=='bar'?`<button class="plates" data-set="${i}"></button>`:`<button class="eq" data-set="${i}" aria-label="Set ${i+1}, open the set screen">${{dumbbells:'each hand',machine:'machine'}[eq]||'one bell'}</button>`}<input class="rp" id="set-${i}-reps" data-field="reps" data-k="${i}" inputmode="numeric" autocomplete="off" aria-label="Set ${i+1} reps"><button class="tick" data-tick="${i}" aria-label="Set ${i+1} done"><i>${icon('check',19)}</i></button></div>`};
 // The plates on one end of the bar, inside plate first, the way they sit on the bar.
 function stack(s){
@@ -216,6 +217,7 @@ function draw(){
  set('[data-runkick]',{idle:'Today, easy run',on:'Running, sped up for the demo',done:'Run finished'}[state.run]);
  set('[data-run]',{idle:'Start',on:'End run',done:'Start over'}[state.run]);
  pics();
+ Timers.sync(); // timers.js: starts and stops the workout timer, and finds new top weights
 }
 const allDone=()=>state.going&&state.work.ex.length&&state.work.ex.every(e=>!left(e));
 // The parts of the set screen that depend on what you lift: the sets, the rack, the pin and the words under the number.
@@ -233,7 +235,7 @@ function drawSet(bar,w,cur,c0){
  drawRest()}
 function drawRest(){const s=Math.ceil((state.until-Date.now())/1000);
  if(state.until&&s<=0){state.until=0;buzz(30)}
- const u=state.undoSet,left=`Rest ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,resting=state.until&&s>0&&!allDone();
+ const big=Timers.rest(),u=state.undoSet,left=`Rest ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,resting=!big&&state.until&&s>0&&!allDone();
  // each second only the words change, so a tap on Skip is never lost to a rebuilt button
  if(resting&&$('[data-rest] [data-do=skiprest]')){set('[data-rest] span',left);return}
  put($('[data-rest]'),resting?`<span>${left}</span><button data-do="skiprest">Skip</button>`:u&&state.going&&state.work.ex.some(e=>e.id==u.id&&e.log[u.i]?.[2])?'<button data-do="undoset">Undo last set</button>':'')}
@@ -296,7 +298,7 @@ add(){const have=new Set(panel.to=='work'?state.work.ex.map(e=>e.id):draft.ex.ma
  return [panel.to=='work'?esc(workName()):'Routine','Add an exercise',`<div class="list">${Object.keys(LIB).map(id=>`<button data-do="addone" data-a="${id}"${have.has(id)?' disabled':''}><span class="what"><b>${LIB[id][0]}</b><small>${GEAR[LIB[id][1]][0]}</small></span><em>${have.has(id)?'Added':'Add'}</em></button>`).join('')}</div>`,'']},
 finish(){const all=state.work.ex.flatMap(e=>e.log),n=all.filter(l=>l[2]).length,rest=all.length-n,c=changes(),own=routine(state.work.k),name=esc(workName());
  if(!n)return ['No sets ticked','Nothing to save yet','<p class="say">Tick a set to save it, or leave this workout without saving.</p>',acts(['Keep lifting','shut'],['Leave without saving','leave'])];
- const said=`<p class="say"><b>${plural(n,'set')} done.</b>${rest?` ${plural(rest,'set')} ${rest==1?'is':'are'} not ticked and won’t be saved.`:' Nice work.'}</p>`;
+ const said=`<p class="say"><b>${plural(n,'set')} done.</b>${rest?` ${plural(rest,'set')} ${rest==1?'is':'are'} not ticked and won’t be saved.`:' Nice work.'}</p>`+Timers.sheet();
  if(!own)return ['Finish workout','Save this as a routine?',said+`<label class="namebox">Routine name<input id="routine-name" data-name maxlength="40" autocomplete="off" placeholder="Like Push day" value="${esc(draft?.name||'')}"></label><p class="say">Your workout is saved either way.</p>`,acts(['Save as a routine','end','new'],['Just save the workout','end'],['Keep lifting','shut'])];
  if(!c.length)return ['Finish workout',`Finish ${name}?`,said,acts(['Finish and save','end'],['Keep lifting','shut'])];
  return ['Finish workout',`Update ${name} too?`,said+`<p class="say">You changed the workout as you went:</p><div class="list">${c.map(t=>`<div><span class="what"><b>${t}</b></span></div>`).join('')}</div><p class="say" style="padding-top:12px">Updating the routine also changes it on every day you’ve planned it.</p>`,acts(['Update the routine','end','update'],['Keep for this workout only','end'],['Keep lifting','shut'])]}};
@@ -638,7 +640,7 @@ ready(){const m=metrics.ready;return ['Last 14 days',`Readiness ${m.value}`,`<sv
 sleep(){const m=metrics.sleep;return ['Last night','Sleep',`<svg class="panelchart" viewBox="0 0 342 128" role="img" aria-label="${m.alt}">${m.chart()}</svg><p class="say" style="padding-top:12px"><b>${m.title}.</b> ${m.note}</p>`,acts(['Done','shut'])]},
 weight(){const m=metrics.weight;return ['Last 14 days',`${m.value} lb`,`<svg class="panelchart" viewBox="0 0 342 128" role="img" aria-label="${m.alt}">${m.chart()}</svg><p class="say" style="padding-top:12px">${m.note}</p>`,acts(['Done','shut'])]},
 photos(){return ['Only on this phone','Progress photos',`<p class="say">Nobody else sees these, and they never leave your phone unless you send them.</p><div class="album">${['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(()=>`<i>${icon('You',44)}</i>`).join('')}</div>`,acts(['Done','shut'])]},
-bests(){return ['Heaviest and fastest','Personal bests',`<div class="list">${[['Deadlift','November 18','315 lb'],['Back squat','December 5','255 lb'],['Bench press','October 22','205 lb'],['5K','September 13','24:10'],['Longest run','December 20','11 mi']].map(([n,d,v])=>`<div><span class="what"><b>${n}</b><small>${d}</small></span><em>${v}</em></div>`).join('')}</div>`,acts(['Done','shut'])]},
+bests(){return ['Heaviest and fastest','Personal bests',`<div class="list">${[...Timers.bests(),['5K','September 13','24:10'],['Longest run','December 20','11 mi']].map(([n,d,v])=>`<div><span class="what"><b>${n}</b><small>${d}</small></span><em>${v}</em></div>`).join('')}</div>`,acts(['Done','shut'])]},
 history(){const line=(n,s,d)=>`<div><span class="what"><b>${n}</b><small>${s}</small></span><em>${d}</em></div>`,past=state.weeks[0].slice(0,TODAY).map((d,i)=>({d,i})).filter(x=>x.d&&(x.d.lift||x.d.run)).reverse();
  return ['Every lift and run','Workout history',`<div class="list">${[...state.finished].reverse().map(f=>line(esc(f.name),`${plural(f.sets,'set')}, ${f.lb.toLocaleString('en-US')} lb in all`,'Today')).join('')+(state.run=='done'?line('Ridge loop run',(state.mile/240*MILES).toFixed(1)+' mi','Today'):'')+past.map(({d,i})=>line(esc(dayWords(d)),d.lift?`${plural(liftsIn(d.lift).length,'lift')}, about ${timeFor(d.lift)} min`:RUNS[d.run][1]+' mi',dateOf(0,i))).join('')+line('Long run','11 mi',dateOf(-1,6))+line('Upper body','5 lifts, about 55 min',dateOf(-1,4))+line('Lower body','5 lifts, about 60 min',dateOf(-1,2))}</div>`,acts(['Done','shut'])]}});
 
@@ -655,7 +657,7 @@ function drawPages(){
  const p=state.plan||(state.plan=newPlan());
  if(put($('[data-coach]'),`<article class="tile"><span class="kick2">${p.said?'Sorted':'Needs your OK'}</span><h4>${p.said?p[p.said]:p.ask}</h4><p>${p.why}</p><div class="duo2">${p.said?'<button data-do="again">Undo</button>':`<button class="main" data-do="yes">${p.do}</button><button data-do="no">Leave it</button>`}</div></article><h3 class="sec">Training notes</h3><div class="list"><button data-open="form"><span class="badge">${icon('Workout',23)}</span><span class="what"><b>Deadlift</b><small>Keep the bar close past the knee.</small></span>${icon('next',16)}</button><button data-open="trail"><span class="badge">${icon('hill',23)}</span><span class="what"><b>Ridge loop</b><small>Take the first hill easy.</small></span>${icon('next',16)}</button></div><h3 class="sec">Chat</h3><div data-chat role="log">${state.chat.map(([me,t])=>`<p class="bubble${me?' me':''}">${esc(t)}</p>`).join('')||'<p class="bubble">Ask about your plan, a lift or a sore spot.</p>'}</div>`)&&state.chat.length&&state.study=='coach'){const f=$('[data-coach]').closest('.flow');f.scrollTop=f.scrollHeight}
  const insight=(act,ico,name,small,end='')=>`<button data-do="${act}"><span class="badge">${icon(ico,23)}</span><span class="what"><b>${name}</b><small>${small}</small></span>${end}${icon('next',16)}</button>`;
- put($('[data-yougrid]'),`<div class="list">${insight('weight','scale','Weight',`183.4 lb, down ${(before-week).toFixed(1)}`,spark(POUNDS,74,30,'mini'))+insight('photos','photo','Progress photos','Only on this phone')+insight('bests','Workout','Personal bests','Deadlift, 315 lb')+insight('history','clock','Workout history',state.finished.length?`${esc(state.finished[state.finished.length-1].name)}, today`:'Every lift and run')}</div>`);
+ put($('[data-yougrid]'),`<div class="list">${insight('weight','scale','Weight',`183.4 lb, down ${(before-week).toFixed(1)}`,spark(POUNDS,74,30,'mini'))+insight('photos','photo','Progress photos','Only on this phone')+insight('bests','Workout','Personal bests',Timers.best())+insight('history','clock','Workout history',state.finished.length?`${esc(state.finished[state.finished.length-1].name)}, today`:'Every lift and run')}</div>`);
  put($('[data-prefs]'),`<div class="prefrow"><h3>Appearance</h3><div class="seg" role="group" aria-label="Appearance">${[['light','Light'],['dark','Dark'],['system','System']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${state.theme==k}">${n}</button>`).join('')}</div></div><div class="prefrow"><h3>Color theme</h3><div class="swatches" role="radiogroup" aria-label="Color theme">${Object.entries(THEMES).map(([k,t])=>`<button role="radio" data-do="look" data-a="${k}" aria-checked="${state.look==k}"><i style="background:${t.swatch};color:${inkOn(t.swatch)}">${t.free?state.look==k?icon('check',22):'':icon('lock',20)}</i>${t.name}</button>`).join('')}</div><p>How you unlock Volt, Spruce and Titanium isn’t decided yet.</p></div><div class="list"><button data-do="plates"><span class="what"><b>My plates</b><small>${plateName()} 45s, ${plural(state.own.length,'size')}</small></span>${icon('next',16)}</button><button data-do="sound" role="switch" aria-checked="${state.sound}"><span class="what"><b>Plate sounds</b></span><span class="flip"></span></button></div>`)}
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-ask]');e.preventDefault();if(!f)return;const i=$('input',f),t=i.value.trim();if(!t)return;i.value='';state.chat.push([1,t],[0,'I can’t answer yet. This chat is only a design for now.']);draw()});
 

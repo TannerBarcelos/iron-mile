@@ -1,0 +1,71 @@
+/* Workout timer, rest mode and new top weight. Colors come from the theme. Red stays with the buttons, the rest bar and the glow of a new top weight. */
+.times{left:66px;right:66px;top:58px;height:44px;display:flex;align-items:center;justify-content:center;gap:11px;z-index:3;white-space:nowrap}
+.elapsed{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.times .restline{position:static;gap:6px}
+.times .restline:empty{display:none}
+.elapsed:not([hidden])+.restline:not(:empty)::before{content:"";width:1px;height:18px;margin-right:5px;background:var(--sub);opacity:.45}
+
+/* rest: the countdown takes the big number, and these buttons take the place of Log */
+.resting-num,.dock,.restbar{display:none}
+.resting .num:not(.resting-num),.resting .go{display:none}
+.resting .resting-num{display:flex}
+.resting .setintro .restbar,.dock .restbar{display:block}
+.restbar{height:6px;border-radius:3px;margin-top:12px;overflow:hidden;background:var(--hair)}
+.setintro .restbar{max-width:176px}
+.restbar i{display:block;height:100%;border-radius:3px;background:var(--btn);transform-origin:0 50%}
+.resting .dock{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.dock button{flex:none;width:76px;height:50px;border-radius:25px;background:var(--group);font-size:17px;font-weight:600;white-space:nowrap}
+.dock .end{flex:1;color:var(--link)}
+.dock button:active{transform:scale(1.01);filter:brightness(1.06)}
+.dock p,.setscreen .dock .restbar{display:none}
+/* the whole workout has no big number, so there the buttons bring their own countdown */
+.full.resting .dock{left:16px;right:16px;bottom:34px;height:76px;padding:0 13px 6px 18px;border-radius:var(--r);background:var(--group);box-shadow:0 5px 18px #0000001f;z-index:3}
+.full .dock p{display:block;flex:1;font-variant-numeric:tabular-nums}
+.full .dock small{display:block;font-size:13px;line-height:18px;color:var(--sub)}
+.full .dock b{display:block;font:700 28px/30px var(--num);letter-spacing:-.8px}
+.full .dock button{width:64px;height:44px;border-radius:22px;font-size:15px;background:var(--hair)}
+.full .dock .end{flex:none;width:92px}
+.full .dock .restbar{position:absolute;left:18px;right:18px;bottom:7px;height:4px;margin:0}
+.duo .dock button{height:48px}
+
+/* a new top weight: a haze over the workout, with a glow that grows with every plate and fades to nothing at its edge.
+   The workout itself is blurred, not the backdrop, because a backdrop blur goes sharp at the edge of the window. */
+.newtop{inset:0;z-index:15;overflow:hidden;color:var(--ink);text-align:center;cursor:default;background:color-mix(in srgb,var(--panel) 58%,transparent)}
+.phone:has(>.newtop)>:not(.newtop,.status,.clock,.home){filter:blur(15px) saturate(130%)}
+.newtop>*{position:absolute}
+.newtop .glow{inset:0;opacity:calc(.15 + .85*var(--heat,0));background:radial-gradient(ellipse 62% 38% at 50% 72%,color-mix(in srgb,var(--hot) 66%,var(--spark)) 0%,color-mix(in srgb,var(--hot) 72%,transparent) 26%,color-mix(in srgb,var(--hot) 34%,transparent) 58%,color-mix(in srgb,var(--hot) 10%,transparent) 82%,transparent 100%)}
+.newtop .pile{left:0;right:0;top:0;bottom:104px}
+/* the shadow is the same all round, because it turns with the plate */
+.pile canvas{position:absolute;left:0;top:0;height:auto;filter:drop-shadow(0 0 7px #00000059);will-change:transform}
+.pile canvas:not([style]){visibility:hidden}
+.brag{left:16px;right:16px;top:80px}
+.brag p{font-size:28px;line-height:34px;font-weight:700}
+.sum{display:flex;justify-content:center;align-items:baseline;height:146px}
+.sum b{font:700 148px/146px var(--num);letter-spacing:-6px;font-variant-numeric:tabular-nums}
+.sum i{width:0;margin-left:12px;white-space:nowrap;text-align:left;font-style:normal;font-size:22px;font-weight:600;line-height:1.05}
+.brag small{display:block;font-size:17px;font-weight:400;line-height:22px}
+.compare h4{margin:20px 0 4px;font-size:22px;font-weight:700;line-height:28px;text-wrap:balance}
+.compare small{font-size:15px;line-height:20px;text-wrap:balance}
+.newtop .ok{left:16px;right:16px;bottom:34px;height:50px;border-radius:25px;background:color-mix(in srgb,var(--group) 78%,transparent);color:var(--ink);font-size:17px;font-weight:600;box-shadow:inset 0 0 0 1px var(--hair)}
+.newtop .ok:focus-visible{outline-color:var(--ink)}
+.newtop .ok:active{transform:scale(1.01)}
+.phone:has(>.newtop)>.status,.phone:has(>.newtop)>.clock,.phone:has(>.newtop)>.home{z-index:16}
+/* open foldable: words on the left, plates on the right, nothing across the fold */
+.duo .newtop .brag{left:94px;right:auto;width:330px;top:72px}
+.duo .newtop .ok{left:94px;right:auto;width:330px;bottom:40px}
+.duo .newtop .pile{left:446px;bottom:40px}
+.duo .newtop .glow{background:radial-gradient(ellipse 28% 52% at 75% 68%,color-mix(in srgb,var(--hot) 66%,var(--spark)) 0%,color-mix(in srgb,var(--hot) 72%,transparent) 26%,color-mix(in srgb,var(--hot) 34%,transparent) 58%,color-mix(in srgb,var(--hot) 10%,transparent) 82%,transparent 100%)}
+
+.total{display:flex;align-items:baseline;gap:8px;padding:2px 0 12px}
+.total b{font:700 44px/1 var(--num);letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
+.total span{font-size:15px;color:var(--sub)}
+.newtops{margin-bottom:16px}
+.newtops em{color:var(--ink)}
+.newtops em b{font:700 22px/28px var(--num);letter-spacing:-.3px}
+@media(prefers-reduced-motion:no-preference){
+.restbar i{transition:transform .5s linear}
+.newtop{animation:newtop .24s ease-out}
+.newtop .glow{transition:opacity .35s}
+.compare{transition:opacity .4s .15s,transform .5s .15s cubic-bezier(.2,.9,.3,1)}
+.counting .compare{opacity:0;transform:translateY(14px) scale(.96)}
+@keyframes newtop{from{opacity:0}}}
